@@ -4,6 +4,7 @@ import { animate, useInView } from 'framer-motion'
 import { TOOLS } from '@/lib/data'
 import { BrandIcon } from '@/lib/icons'
 import { Reveal, SplitLines } from './Reveal'
+import StartNow from './StartNow'
 
 function Count({ to, suffix = '' }: { to: number; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null)
@@ -48,6 +49,7 @@ export default function About() {
             </Reveal>
           </div>
         </div>
+        <StartNow />
       </div>
     </section>
   )

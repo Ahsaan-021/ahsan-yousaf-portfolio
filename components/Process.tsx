@@ -2,6 +2,7 @@
 import { motion } from 'framer-motion'
 import { PROCESS } from '@/lib/data'
 import { SplitLines } from './Reveal'
+import StartNow from './StartNow'
 
 export default function Process() {
   return (
@@ -26,6 +27,7 @@ export default function Process() {
             </motion.div>
           ))}
         </div>
+        <StartNow />
       </div>
     </section>
   )

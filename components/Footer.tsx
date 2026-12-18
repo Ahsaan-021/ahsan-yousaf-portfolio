@@ -34,7 +34,7 @@ export default function Footer() {
             <span className="muted footer-copy">© {new Date().getFullYear()} Ahsan Yousaf</span>
           </div>
         </div>
-        <p className="footer-name" aria-hidden>Ahsan Yousaf</p>
+        <div className="footer-name-wrap" aria-hidden><p className="footer-name">Ahsan Yousaf</p></div>
       </div>
     </footer>
   )

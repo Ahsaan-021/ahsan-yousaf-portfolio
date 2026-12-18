@@ -124,7 +124,7 @@ export default function Hero() {
         for (const l of letters) {
           const b = l.getBoundingClientRect()
           const d = active ? Math.hypot(b.left + b.width / 2 - px, b.top + b.height / 2 - py) : 9999
-          const w = 500 + 280 * Math.exp(-Math.pow(d / 230, 2))
+          const w = 760 + 140 * Math.exp(-Math.pow(d / 230, 2))
           l.style.fontWeight = String(Math.round(w))
         }
       }
@@ -170,7 +170,7 @@ export default function Hero() {
             initial="hide"
             animate={state}
           >
-            <img src="/me/hero-cut.webp" alt="Ahsan Yousaf, website developer" width={753} height={1176} fetchPriority="high" />
+            <img src="/me/hero-cut-v2.webp" alt="Ahsan Yousaf, website developer" width={753} height={1160} fetchPriority="high" />
           </motion.div>
           {ICONS.map((ic, i) => (
             <Icon key={ic.n} ic={ic} i={i} ready={ready} sx={sx} sy={sy} />

@@ -128,7 +128,6 @@ export default function Header() {
             {NAV.map((n, i) => (
               <Link key={n.href} href={n.href} className={`nav-link ${pathname === n.href ? 'is-current' : ''}`} onClick={nav(n.href)}>
                 <span className="nav-roll"><span>{n.label}</span><span aria-hidden>{n.label}</span></span>
-                <sup>0{i + 1}</sup>
               </Link>
             ))}
           </nav>

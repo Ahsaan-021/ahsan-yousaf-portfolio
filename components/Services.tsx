@@ -3,8 +3,8 @@ import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { SERVICES } from '@/lib/data'
 import { Reveal, SplitLines } from './Reveal'
-import Link from 'next/link'
 import { BrandIcon } from '@/lib/icons'
+import StartNow from './StartNow'
 
 const ICONS = ['Shopify', 'Next.js', 'WordPress', 'Wix', '']
 
@@ -13,12 +13,11 @@ export default function Services() {
   return (
     <section id="services" className="section services alt">
       <div className="wrap">
-        <SplitLines className="display" lines={['What I can', 'do for you']} />
         <div className="services-grid">
           <div className="services-intro">
+            <SplitLines className="display" lines={['What I can', 'do for you']} />
             <Reveal delay={0.1}>
               <p className="lead">From a single landing page to a full online store, I take care of the design-to-code work so you can focus on your business.</p>
-              <Link href="/contact" className="btn btn-accent" data-cursor="link"><span>Discuss your project</span><span className="arrow">→</span></Link>
             </Reveal>
           </div>
 
@@ -57,6 +56,7 @@ export default function Services() {
           })}
         </div>
         </div>
+        <StartNow />
       </div>
     </section>
   )

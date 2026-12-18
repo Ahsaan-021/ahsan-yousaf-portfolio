@@ -82,19 +82,9 @@ export default function ProjectGrid({ limit, compact = false, showAllLink = fals
         </div>
       </div>
 
-      <motion.div layout className={`grid ${compact ? 'is-compact' : ''}`}>
-        <AnimatePresence mode="popLayout">
+      <div key={filter} className={`grid ${compact ? 'is-compact' : ''}`}>
           {list.map((p, i) => (
-            <motion.article
-              layout
-              key={p.slug}
-              className="card"
-              initial={{ opacity: 0, y: 60 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              exit={{ opacity: 0, scale: 0.94 }}
-              transition={{ duration: 0.8, delay: (i % 3) * 0.07, ease: [0.16, 1, 0.3, 1] }}
-            >
+            <article key={p.slug} className="card" style={{ animationDelay: `${(i % 3) * 70}ms` }}>
               <button className="card-btn" onClick={() => setActive(p.slug)} data-cursor="view" aria-label={`Open ${p.title} project details`}>
                 <span className="shot">
                   <img src={`/work/${p.slug}.webp`} alt={`${p.title} website preview`} loading="lazy" decoding="async" />
@@ -112,24 +102,24 @@ export default function ProjectGrid({ limit, compact = false, showAllLink = fals
                   Live <span aria-hidden>↗</span>
                 </a>
               )}
-            </motion.article>
+            </article>
           ))}
-        </AnimatePresence>
 
         {list.length === 0 && (
-          <motion.div layout className="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+          <div className="empty">
             <span className="empty-ico"><BrandChip name={filter} size={30} /></span>
             <p className="label">{filter} projects</p>
             <h3>New {filter} case studies are on the way.</h3>
             <p>I work with {filter} too. Tell me about your idea and I&apos;ll share relevant examples.</p>
             <Link href="/contact" className="btn btn-accent" data-cursor="link"><span>Ask about {filter}</span><span className="arrow">→</span></Link>
-          </motion.div>
+          </div>
         )}
-      </motion.div>
+      </div>
 
       {showAllLink && (
         <div className="all-link">
-          <Link href="/work" className="btn btn-ghost" data-cursor="link"><span>View all featured projects</span><span className="arrow">→</span></Link>
+          <Link href="/work" className="btn btn-ghost btn-lg" data-cursor="link"><span>View all featured projects</span><span className="arrow">→</span></Link>
+          <Link href="/contact" className="btn btn-accent btn-lg" data-cursor="link"><span>Start now</span><span className="arrow">→</span></Link>
         </div>
       )}
 

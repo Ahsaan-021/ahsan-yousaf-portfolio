@@ -5,7 +5,7 @@ export default function Work() {
   return (
     <section id="work" className="section work">
       <div className="wrap">
-        <div className="section-head">
+        <div className="work-head">
           <SplitLines className="display" lines={['Websites & stores', 'I\u2019ve built']} />
           <p className="lead head-note">A small selection from 400+ projects delivered. New work is added regularly.</p>
         </div>

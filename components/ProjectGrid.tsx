@@ -31,7 +31,7 @@ function Modal({ project, index, onClose, onNext }: { project: Project; index: n
         </div>
         <div className="modal-info" data-lenis-prevent>
           <div className="modal-top">
-            <span className="label">{String(index + 1).padStart(2, '0')} / {String(PROJECTS.length).padStart(2, '0')}</span>
+            <span className="label">Project {String(index + 1).padStart(2, '0')}</span>
             <button className="icon-btn" onClick={onClose} aria-label="Close project" data-cursor="link">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M5 5l14 14M19 5L5 19" /></svg>
             </button>
@@ -59,13 +59,12 @@ function Modal({ project, index, onClose, onNext }: { project: Project; index: n
   )
 }
 
-export default function ProjectGrid({ limit, showAllLink = false }: { limit?: number; showAllLink?: boolean }) {
+export default function ProjectGrid({ limit, compact = false, showAllLink = false }: { limit?: number; compact?: boolean; showAllLink?: boolean }) {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>('All')
   const [active, setActive] = useState<string | null>(null)
 
   const filtered = useMemo(() => (filter === 'All' ? PROJECTS : PROJECTS.filter((p) => p.platform === filter)), [filter])
   const list = limit ? filtered.slice(0, limit) : filtered
-  const count = (f: string) => (f === 'All' ? PROJECTS.length : PROJECTS.filter((p) => p.platform === f).length)
   const activeIndex = active ? PROJECTS.findIndex((p) => p.slug === active) : -1
   const activeProject = activeIndex >= 0 ? PROJECTS[activeIndex] : null
 
@@ -78,13 +77,12 @@ export default function ProjectGrid({ limit, showAllLink = false }: { limit?: nu
               {filter === f && <motion.span layoutId={`filter-pill-${limit ? 'home' : 'all'}`} className="filter-pill" transition={{ type: 'spring', stiffness: 420, damping: 36 }} />}
               {f !== 'All' && <span className="filter-ico"><BrandChip name={f} size={14} /></span>}
               <span className="filter-text">{f}</span>
-              <sup>{count(f)}</sup>
             </button>
           ))}
         </div>
       </div>
 
-      <motion.div layout className="grid">
+      <motion.div layout className={`grid ${compact ? 'is-compact' : ''}`}>
         <AnimatePresence mode="popLayout">
           {list.map((p, i) => (
             <motion.article
@@ -95,18 +93,15 @@ export default function ProjectGrid({ limit, showAllLink = false }: { limit?: nu
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
               exit={{ opacity: 0, scale: 0.94 }}
-              transition={{ duration: 0.8, delay: (i % 2) * 0.08, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.8, delay: (i % 3) * 0.07, ease: [0.16, 1, 0.3, 1] }}
             >
               <button className="card-btn" onClick={() => setActive(p.slug)} data-cursor="view" aria-label={`Open ${p.title} project details`}>
-                <span className="shot" style={{ ['--tint' as any]: p.tint }}>
-                  <span className="frame">
-                    <span className="frame-bar"><i /><i /><i /></span>
-                    <span className="frame-view"><img src={`/work/${p.slug}.webp`} alt={`${p.title} website preview`} loading="lazy" decoding="async" /></span>
-                  </span>
+                <span className="shot">
+                  <img src={`/work/${p.slug}.webp`} alt={`${p.title} website preview`} loading="lazy" decoding="async" />
                   <span className="shot-badge"><BrandIcon name={p.platform} size={14} />{p.platform}</span>
+                  <span className="shot-view" aria-hidden>View project</span>
                 </span>
                 <span className="card-meta">
-                  <span className="idx">{String(PROJECTS.indexOf(p) + 1).padStart(2, '0')}</span>
                   <span className="card-title">{p.title}</span>
                   <span className="card-arrow" aria-hidden>↗</span>
                 </span>
@@ -134,7 +129,7 @@ export default function ProjectGrid({ limit, showAllLink = false }: { limit?: nu
 
       {showAllLink && (
         <div className="all-link">
-          <Link href="/work" className="btn btn-ghost" data-cursor="link"><span>View all {PROJECTS.length} projects</span><span className="arrow">→</span></Link>
+          <Link href="/work" className="btn btn-ghost" data-cursor="link"><span>View all featured projects</span><span className="arrow">→</span></Link>
         </div>
       )}
 

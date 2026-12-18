@@ -23,7 +23,7 @@ export const SITE = {
   timezone: 'Asia/Karachi'
 }
 
-export const FILTERS: (Platform | 'All')[] = ['All', 'Shopify', 'WordPress', 'Next.js', 'Wix', 'Webflow', 'Framer']
+export const FILTERS: (Platform | 'All')[] = ['All', 'Shopify', 'WordPress', 'Wix', 'Next.js']
 
 export const PROJECTS: Project[] = [
   {

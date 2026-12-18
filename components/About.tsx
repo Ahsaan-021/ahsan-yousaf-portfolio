@@ -11,7 +11,7 @@ function Count({ to, suffix = '' }: { to: number; suffix?: string }) {
   const [v, setV] = useState(0)
   useEffect(() => {
     if (!inView) return
-    const c = animate(0, to, { duration: 1.8, ease: [0.16, 1, 0.3, 1], onUpdate: (l) => setV(Math.round(l)) })
+    const c = animate(0, to, { duration: 2.2, ease: [0.16, 1, 0.3, 1], onUpdate: (l) => setV(Math.round(l)) })
     return () => c.stop()
   }, [inView])
   return <span ref={ref}>{v}{suffix}</span>
@@ -54,7 +54,7 @@ export default function About() {
           <Reveal delay={0.15}>
             <div className="stats">
               <div><strong><Count to={5} suffix="+" /></strong><span>Years of experience</span></div>
-              <div><strong><Count to={16} suffix="+" /></strong><span>Projects delivered</span></div>
+              <div><strong><Count to={400} suffix="+" /></strong><span>Projects delivered</span></div>
               <div><strong><Count to={4} /></strong><span>Platforms mastered</span></div>
             </div>
           </Reveal>

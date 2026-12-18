@@ -4,7 +4,7 @@ import { SITE } from '@/lib/data'
 import { BrandIcon } from '@/lib/icons'
 import { Reveal } from './Reveal'
 
-const TYPES = ['Shopify store', 'WordPress website', 'Next.js web app', 'Wix website', 'Webflow or Framer site', 'Something else']
+const TYPES = ['Shopify store', 'WordPress website', 'Wix website', 'Next.js web app', 'Something else']
 
 export default function ContactForm() {
   const [sent, setSent] = useState(false)

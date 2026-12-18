@@ -97,7 +97,7 @@ export default function Hero() {
 
         <motion.div className="hero-stats" variants={fade(1.05)} initial="hide" animate={state}>
           <div><strong>5+</strong><span>Years of experience</span></div>
-          <div><strong>16+</strong><span>Projects delivered</span></div>
+          <div><strong>400+</strong><span>Projects delivered</span></div>
         </motion.div>
       </div>
 

@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import NavLink from './NavLink'
 import { NAV, SITE } from '@/lib/data'
 import Clock from './Clock'
 import BackToTop from './BackToTop'
@@ -10,8 +10,8 @@ export default function Footer() {
         <div className="footer-top">
           <div className="footer-col">
             <p className="label">Navigate</p>
-            <Link href="/">Home</Link>
-            {NAV.map((n) => (<Link key={n.href} href={n.href}>{n.label}</Link>))}
+            <NavLink href="/">Home</NavLink>
+            {NAV.map((n) => (<NavLink key={n.href} href={n.href}>{n.label}</NavLink>))}
           </div>
           <div className="footer-col">
             <p className="label">Connect</p>

@@ -30,7 +30,7 @@ export default function Services() {
                 <div className={`acc-item ${isOpen ? 'is-open' : ''}`} role="listitem">
                   <button className="acc-head" onClick={() => setOpen(isOpen ? null : i)} aria-expanded={isOpen} aria-controls={`svc-${i}`} data-cursor="link">
                     <span className="acc-n">0{i + 1}</span>
-                    <span className="acc-title">{ICONS[i] && <BrandChip name={ICONS[i]} size={22} />}{s.title}</span>
+                    <span className="acc-title">{ICONS[i] ? <BrandChip name={ICONS[i]} size={22} /> : <span className="chip-ico" style={{ width: 34, height: 34 }} aria-hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="#FF4A1C"><path d="M13 2 4 14h6l-1 8 9-12h-6z" /></svg></span>}{s.title}</span>
                     <span className="acc-plus" aria-hidden><i /><i /></span>
                   </button>
                   <AnimatePresence initial={false}>

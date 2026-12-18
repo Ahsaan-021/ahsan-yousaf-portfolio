@@ -25,7 +25,7 @@ export const SITE = {
 
 export const FILTERS: (Platform | 'All')[] = ['All', 'Shopify', 'WordPress', 'Wix', 'Next.js']
 
-export const PROJECTS: Project[] = [
+const RAW: Project[] = [
   {
     slug: 'shorthandhub',
     tint: '#bdb8ee',
@@ -203,6 +203,28 @@ export const PROJECTS: Project[] = [
     tags: ['WordPress', 'Lead generation', 'Forms']
   }
 ]
+
+const SEQUENCE: Record<string, string[]> = {
+  Shopify: ['tech-gadgets', 'fox-wedge', 'hydrasphere', 'shokota-powwow', 'ruhzehra'],
+  WordPress: ['sentry242', '24peptides'],
+  'Next.js': ['farhad-khan', 'stay-connected', 'removeanything', 'shorthandhub']
+}
+
+// Per-platform order follows SEQUENCE (unlisted projects come after). "All" mixes platforms round-robin.
+function orderProjects(list: Project[]): Project[] {
+  const groups: Project[][] = ['Shopify', 'WordPress', 'Next.js', 'Wix', 'Webflow', 'Framer'].map((pf) => {
+    const seq = SEQUENCE[pf] || []
+    const own = list.filter((p) => p.platform === pf)
+    const rank = (p: Project) => (seq.includes(p.slug) ? seq.indexOf(p.slug) : seq.length + own.indexOf(p))
+    return own.sort((a, b) => rank(a) - rank(b))
+  })
+  const out: Project[] = []
+  const max = Math.max(...groups.map((g) => g.length))
+  for (let i = 0; i < max; i++) groups.forEach((g) => g[i] && out.push(g[i]))
+  return out
+}
+
+export const PROJECTS: Project[] = orderProjects(RAW)
 
 export const SERVICES = [
   {

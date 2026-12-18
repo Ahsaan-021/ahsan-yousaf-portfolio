@@ -1,0 +1,264 @@
+export type Platform = 'Shopify' | 'Next.js' | 'WordPress' | 'Wix'
+
+export type Project = {
+  slug: string
+  title: string
+  platform: Platform
+  kind: string
+  description: string
+  highlights: string[]
+  tags: string[]
+}
+
+export const SITE = {
+  name: 'Ahsan Yousaf',
+  email: 'meahsanyousaf@gmail.com',
+  phone: '+92 309 8298812',
+  whatsapp: 'https://wa.me/923098298812',
+  linkedin: 'https://www.linkedin.com/in/ahsan-yousaf-09b42a258',
+  instagram: 'https://www.instagram.com/ahsaan_yousaf22',
+  facebook: 'https://www.facebook.com/ahsaanyousaf22',
+  timezone: 'Asia/Karachi'
+}
+
+export const FILTERS: (Platform | 'All')[] = ['All', 'Shopify', 'Next.js', 'WordPress', 'Wix']
+
+export const PROJECTS: Project[] = [
+  {
+    slug: 'shorthandhub',
+    title: 'ShorthandHub',
+    platform: 'Next.js',
+    kind: 'Learning platform',
+    description:
+      'A complete online course platform for learning Pitman and Gregg shorthand, with structured lessons, a dictionary, practice mode and a blog.',
+    highlights: ['Lesson library from beginner to advanced', 'Dictionary and practice sections', 'Light and dark theme, fully responsive'],
+    tags: ['Next.js', 'React', 'Responsive UI']
+  },
+  {
+    slug: 'jannat-mahad',
+    title: 'Jannat Mahad',
+    platform: 'Shopify',
+    kind: 'Skincare & accessories store',
+    description:
+      'A warm, premium storefront for a Pakistani skincare and jewellery brand, with best sellers, a before/after slider and customer stories.',
+    highlights: ['Before and after comparison slider', 'Best-seller and collection sections', 'Customer review carousel'],
+    tags: ['Shopify', 'Custom sections', 'Conversion design']
+  },
+  {
+    slug: 'removeanything',
+    title: 'RemoveAnything',
+    platform: 'Next.js',
+    kind: 'AI web tool',
+    description:
+      'A free background remover that runs in the browser: upload an image and get a transparent PNG in seconds, with no signup.',
+    highlights: ['Private, in-browser processing', 'JPG, PNG and WEBP up to 20MB', 'Dark and light themes'],
+    tags: ['Next.js', 'AI tool', 'Dashboard']
+  },
+  {
+    slug: 'tech-gadgets',
+    title: 'The Tech Gadgets',
+    platform: 'Shopify',
+    kind: 'Refurbished electronics store',
+    description:
+      'A UK refurbished phones and tech store built around trust: warranty details, battery grading, brand browsing and buying guides.',
+    highlights: ['Brand and category browsing', 'Grading and warranty explainers', 'FAQ and buying guides'],
+    tags: ['Shopify', 'Mega navigation', 'Trust-building UX']
+  },
+  {
+    slug: 'farhad-khan',
+    title: 'Farhad Khan',
+    platform: 'Next.js',
+    kind: 'Athlete portfolio',
+    description:
+      'A bold, SEO-focused portfolio for a Pakistani fast bowler with career stats, leagues, a photo gallery and contact details.',
+    highlights: ['Animated stats and ticker', 'Photo gallery with full-size view', 'Built for search visibility'],
+    tags: ['Next.js', 'Portfolio', 'SEO']
+  },
+  {
+    slug: 'fox-wedge',
+    title: 'Fox & Wedge Vintage',
+    platform: 'Shopify',
+    kind: 'Vintage furniture store',
+    description:
+      'An elegant store for restored mid-century furniture and designer lighting, with editorial collections and brand storytelling.',
+    highlights: ['Collection carousels', 'Sold-out archive of past pieces', 'Customer review strip'],
+    tags: ['Shopify', 'Editorial layout', 'Collections']
+  },
+  {
+    slug: 'stay-connected',
+    title: 'Stay Connected',
+    platform: 'Next.js',
+    kind: 'Product landing site',
+    description:
+      'The marketing website for a private app for couples: shared availability, check-ins, memories, live location and encrypted chat.',
+    highlights: ['Feature sections with app mockups', 'Clean, conversion-focused layout', 'Fully responsive'],
+    tags: ['Next.js', 'Landing page', 'App marketing']
+  },
+  {
+    slug: 'hydrasphere',
+    title: 'HydraSphere+',
+    platform: 'Shopify',
+    kind: 'Luxury skincare store',
+    description:
+      'A minimal, luxury skincare store with concern-based browsing, product highlights, a before/after slider and FAQs.',
+    highlights: ['Shop by skin concern', 'Before and after slider', 'Product spotlight section'],
+    tags: ['Shopify', 'Luxury UI', 'Custom sections']
+  },
+  {
+    slug: 'devil-race',
+    title: 'Devil Race',
+    platform: 'Shopify',
+    kind: 'Single-product store',
+    description:
+      'A French-language, high-converting product page for a motorcycle leg bag, told as a long-form story with reviews, FAQ and offers.',
+    highlights: ['Single-product, conversion-first layout', 'Reviews and FAQ sections', 'Dark, high-contrast styling'],
+    tags: ['Shopify', 'Landing page', 'Multilingual']
+  },
+  {
+    slug: 'ruhzehra',
+    title: 'RuhZehra',
+    platform: 'Shopify',
+    kind: 'Fashion & jewellery store',
+    description:
+      'A Pakistani fashion and jewellery store with a seasonal hero banner, collections, a best-seller spotlight and customer reviews.',
+    highlights: ['Seasonal hero banner', 'Collections and best seller spotlight', 'Customer reviews'],
+    tags: ['Shopify', 'Fashion', 'Collections']
+  },
+  {
+    slug: 'manthriv',
+    title: 'ManThriv',
+    platform: 'Shopify',
+    kind: 'Supplements store',
+    description:
+      "A men's wellness supplements store with subscription plans, single-product buying and benefit-led sections.",
+    highlights: ['Subscribe and save plans', 'Ingredient showcase', 'Trust badges and testimonials'],
+    tags: ['Shopify', 'Subscriptions', 'Product pages']
+  },
+  {
+    slug: 'shokota-powwow',
+    title: 'Shokota Powwow Supply',
+    platform: 'Shopify',
+    kind: 'Craft supplies store',
+    description:
+      'A colourful, category-led store for regalia, beading and sewing supplies with product carousels and rich brand storytelling.',
+    highlights: ['Category-led navigation', 'Product carousels by collection', 'Custom brand sections'],
+    tags: ['Shopify', 'Catalogue', 'Carousels']
+  },
+  {
+    slug: 'florarys',
+    title: 'Florarys',
+    platform: 'Shopify',
+    kind: 'Botanical oils store',
+    description:
+      'A soft, natural-toned store for small-batch botanical oils and serums, with a featured product section and testimonials.',
+    highlights: ['Featured product with variants', 'Benefit-led sections', 'Testimonials and gallery'],
+    tags: ['Shopify', 'Beauty', 'Brand story']
+  },
+  {
+    slug: 'rhiasimone',
+    title: 'RhiaSimone',
+    platform: 'Shopify',
+    kind: 'Medical scrubs brand',
+    description:
+      'A brand store for scrubs and apparel made for healthcare workers, with clean product grids and a story-led about section.',
+    highlights: ['Clean product grid', 'Story-led about section', 'Feature highlight cards'],
+    tags: ['Shopify', 'Apparel', 'Brand site']
+  },
+  {
+    slug: '24peptides',
+    title: '24Peptides',
+    platform: 'Shopify',
+    kind: 'Dark catalogue store',
+    description:
+      'A dark, gold-accented catalogue store with benefit categories, a clear product grid and a language selector.',
+    highlights: ['Benefit-based categories', 'Clear product grid', 'Language selector'],
+    tags: ['Shopify', 'Dark theme', 'Catalogue']
+  },
+  {
+    slug: 'sentry242',
+    title: 'Sentry242',
+    platform: 'Shopify',
+    kind: 'Service & lead-gen website',
+    description:
+      'A website for a guest-screening and property protection platform, with service pages, partner integrations and a sign-up form.',
+    highlights: ['Service sections', 'Partner integrations block', 'Lead capture form'],
+    tags: ['Shopify', 'Lead generation', 'Forms']
+  }
+]
+
+export const SERVICES = [
+  {
+    title: 'Shopify Development',
+    desc: 'Custom storefronts built to convert. From a Figma mockup or a blank page to a fast, polished Shopify store.',
+    points: [
+      'Custom theme work and Online Store 2.0 sections',
+      'Figma and mockup to Shopify',
+      'Product, collection and cart experience tuning',
+      'Apps, integrations and store migrations',
+      'Speed and SEO optimisation'
+    ],
+    tags: ['Liquid', 'Theme customization', 'Figma to Shopify']
+  },
+  {
+    title: 'Next.js Web Apps',
+    desc: 'Fast, modern websites and web apps built with Next.js and React, deployed on Vercel.',
+    points: [
+      'Marketing sites and portfolios',
+      'Web tools and dashboards',
+      'SEO-friendly rendering',
+      'Smooth animations and interactions',
+      'Vercel deployment and updates'
+    ],
+    tags: ['Next.js', 'React', 'Vercel']
+  },
+  {
+    title: 'WordPress Development',
+    desc: 'Flexible WordPress websites that look custom and that you can manage yourself.',
+    points: [
+      'Custom themes and layouts',
+      'Elementor and page-builder websites',
+      'Plugin setup and configuration',
+      'Speed and on-page SEO',
+      'Easy content management'
+    ],
+    tags: ['WordPress', 'Elementor', 'CMS']
+  },
+  {
+    title: 'Wix Websites',
+    desc: 'Clean, quick-to-launch business websites on Wix, tailored beyond the template.',
+    points: [
+      'Tailored layouts and branding',
+      'Mobile-first design',
+      'Forms, bookings and integrations',
+      'SEO basics set up properly'
+    ],
+    tags: ['Wix', 'Business sites']
+  },
+  {
+    title: 'Speed, SEO & Support',
+    desc: 'Keeping your website fast, easy to find and running smoothly after launch.',
+    points: [
+      'Performance and Core Web Vitals fixes',
+      'Technical SEO clean-up',
+      'Bug fixes and updates',
+      'Ongoing support when you need it'
+    ],
+    tags: ['Performance', 'SEO', 'Maintenance']
+  }
+]
+
+export const PROCESS = [
+  { n: '01', title: 'Discover', text: 'We talk goals, audience and references so the build starts with a clear direction.' },
+  { n: '02', title: 'Design', text: 'I work from your Figma or mockups, or shape the layout with you before any code.' },
+  { n: '03', title: 'Build', text: 'Clean, responsive code with the right platform and CMS set up for you to manage.' },
+  { n: '04', title: 'Launch', text: 'Testing, deployment and handover, with support available after the site goes live.' }
+]
+
+export const TOOLS = ['Shopify', 'Liquid', 'WordPress', 'Elementor', 'Next.js', 'React', 'Wix', 'Figma', 'JavaScript', 'Vercel']
+
+export const NAV = [
+  { id: 'work', label: 'Work' },
+  { id: 'services', label: 'Services' },
+  { id: 'about', label: 'About' },
+  { id: 'contact', label: 'Contact' }
+]

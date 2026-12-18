@@ -2,6 +2,7 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react'
 import { useScroll, motion, useSpring } from 'framer-motion'
 import Lenis from 'lenis'
+import { usePathname } from 'next/navigation'
 import Header from './Header'
 import Preloader from './Preloader'
 import Cursor from './Cursor'
@@ -11,6 +12,7 @@ export const useReady = () => useContext(ReadyCtx)
 
 export default function AppShell({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false)
+  const pathname = usePathname()
   const { scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 })
 
@@ -35,6 +37,17 @@ export default function AppShell({ children }: { children: ReactNode }) {
       ;(window as any).__lenis = null
     }
   }, [])
+
+  useEffect(() => {
+    const lenis = (window as any).__lenis
+    const hash = window.location.hash.slice(1)
+    const t = setTimeout(() => {
+      const el = hash ? document.getElementById(hash) : null
+      if (el) lenis ? lenis.scrollTo(el, { immediate: true }) : el.scrollIntoView()
+      else lenis ? lenis.scrollTo(0, { immediate: true }) : window.scrollTo(0, 0)
+    }, 60)
+    return () => clearTimeout(t)
+  }, [pathname])
 
   return (
     <ReadyCtx.Provider value={ready}>

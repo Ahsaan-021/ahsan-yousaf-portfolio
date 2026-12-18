@@ -1,7 +1,7 @@
-'use client'
+import Link from 'next/link'
 import { NAV, SITE } from '@/lib/data'
-import { scrollToId } from '@/lib/utils'
 import Clock from './Clock'
+import BackToTop from './BackToTop'
 
 export default function Footer() {
   return (
@@ -10,16 +10,15 @@ export default function Footer() {
         <div className="footer-top">
           <div className="footer-col">
             <p className="label">Navigate</p>
-            {NAV.map((n) => (
-              <a key={n.id} href={`#${n.id}`} onClick={(e) => { e.preventDefault(); scrollToId(n.id) }} data-cursor="link">{n.label}</a>
-            ))}
+            <Link href="/">Home</Link>
+            {NAV.map((n) => (<Link key={n.href} href={n.href}>{n.label}</Link>))}
           </div>
           <div className="footer-col">
             <p className="label">Connect</p>
-            <a href={SITE.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-            <a href={SITE.instagram} target="_blank" rel="noreferrer">Instagram</a>
-            <a href={SITE.facebook} target="_blank" rel="noreferrer">Facebook</a>
-            <a href={SITE.whatsapp} target="_blank" rel="noreferrer">WhatsApp</a>
+            <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href={SITE.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href={SITE.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
           </div>
           <div className="footer-col">
             <p className="label">Contact</p>
@@ -27,14 +26,12 @@ export default function Footer() {
             <a href={`tel:${SITE.phone.replace(/\s/g, '')}`}>{SITE.phone}</a>
             <Clock className="muted" />
           </div>
-          <button className="to-top" onClick={() => scrollToId('top')} aria-label="Back to top" data-cursor="link">
-            <span>↑</span>
-          </button>
+          <BackToTop />
         </div>
         <p className="footer-name" aria-hidden>Ahsan Yousaf</p>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Ahsan Yousaf. All rights reserved.</span>
-          <span>Built with Next.js, deployed on Vercel</span>
+          <span>Website developer · Pakistan · Working worldwide</span>
         </div>
       </div>
     </footer>

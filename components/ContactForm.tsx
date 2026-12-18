@@ -1,12 +1,12 @@
 'use client'
 import { FormEvent, useState } from 'react'
-import { motion } from 'framer-motion'
 import { SITE } from '@/lib/data'
-import { Reveal, SplitLines } from './Reveal'
+import { BrandIcon } from '@/lib/icons'
+import { Reveal } from './Reveal'
 
-const TYPES = ['Shopify store', 'Next.js web app', 'WordPress website', 'Wix website', 'Something else']
+const TYPES = ['Shopify store', 'WordPress website', 'Next.js web app', 'Wix website', 'Webflow or Framer site', 'Something else']
 
-export default function Contact() {
+export default function ContactForm() {
   const [sent, setSent] = useState(false)
   const [err, setErr] = useState('')
 
@@ -34,41 +34,7 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="section contact">
-      <div className="wrap">
-        <div className="section-head">
-          <p className="label"><span className="dot" /> Contact</p>
-          <SplitLines className="display huge" lines={['Have a project', <>in mind? <em>Let&apos;s talk.</em></>]} />
-        </div>
-
-        <div className="contact-grid">
-          <div className="contact-info">
-            <Reveal>
-              <a className="big-link" href={`mailto:${SITE.email}`} data-cursor="link">{SITE.email}</a>
-              <a className="big-link sm" href={`tel:${SITE.phone.replace(/\s/g, '')}`} data-cursor="link">{SITE.phone}</a>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <div className="socials">
-                <a href={SITE.whatsapp} target="_blank" rel="noreferrer" data-cursor="link">WhatsApp ↗</a>
-                <a href={SITE.linkedin} target="_blank" rel="noreferrer" data-cursor="link">LinkedIn ↗</a>
-                <a href={SITE.instagram} target="_blank" rel="noreferrer" data-cursor="link">Instagram ↗</a>
-                <a href={SITE.facebook} target="_blank" rel="noreferrer" data-cursor="link">Facebook ↗</a>
-              </div>
-            </Reveal>
-            <motion.div
-              className="contact-photo"
-              initial={{ opacity: 0, y: 80 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-              aria-hidden
-            >
-              <i />
-              <img src="/me/casual.webp" alt="" loading="lazy" width={640} height={1647} />
-            </motion.div>
-          </div>
-
-          <Reveal delay={0.1} className="form-wrap">
+    <Reveal delay={0.1} className="form-wrap">
             <form className="form" onSubmit={submit} noValidate>
               <label>
                 <span>Your name *</span>
@@ -90,14 +56,11 @@ export default function Contact() {
               </label>
               {err && <p className="form-err" role="alert">{err}</p>}
               <div className="form-actions">
-                <button type="submit" className="btn btn-accent" data-cursor="link">Send by email <span className="arrow">→</span></button>
-                <button type="button" className="btn btn-ghost" onClick={(e) => whatsapp((e.currentTarget as HTMLButtonElement).form)} data-cursor="link">WhatsApp</button>
+                <button type="submit" className="btn btn-accent" data-cursor="link"><span>Send by email</span><span className="arrow">→</span></button>
+                <button type="button" className="btn btn-ghost btn-wa" onClick={(e) => whatsapp((e.currentTarget as HTMLButtonElement).form)} data-cursor="link"><BrandIcon name="WhatsApp" size={18} mono /><span>WhatsApp</span></button>
               </div>
               <p className="form-note">{sent ? 'Your email app should have opened. If not, write to ' + SITE.email : 'Opens your email app or WhatsApp with the message ready to send.'}</p>
             </form>
           </Reveal>
-        </div>
-      </div>
-    </section>
   )
 }

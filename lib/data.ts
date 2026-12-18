@@ -1,4 +1,4 @@
-export type Platform = 'Shopify' | 'Next.js' | 'WordPress' | 'Wix'
+export type Platform = 'Shopify' | 'WordPress' | 'Next.js' | 'Wix' | 'Webflow' | 'Framer'
 
 export type Project = {
   slug: string
@@ -8,6 +8,8 @@ export type Project = {
   description: string
   highlights: string[]
   tags: string[]
+  live?: string
+  tint?: string
 }
 
 export const SITE = {
@@ -21,11 +23,12 @@ export const SITE = {
   timezone: 'Asia/Karachi'
 }
 
-export const FILTERS: (Platform | 'All')[] = ['All', 'Shopify', 'Next.js', 'WordPress', 'Wix']
+export const FILTERS: (Platform | 'All')[] = ['All', 'Shopify', 'WordPress', 'Next.js', 'Wix', 'Webflow', 'Framer']
 
 export const PROJECTS: Project[] = [
   {
     slug: 'shorthandhub',
+    tint: '#bdb8ee',
     title: 'ShorthandHub',
     platform: 'Next.js',
     kind: 'Learning platform',
@@ -36,6 +39,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'jannat-mahad',
+    tint: '#c59f78',
     title: 'Jannat Mahad',
     platform: 'Shopify',
     kind: 'Skincare & accessories store',
@@ -46,6 +50,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'removeanything',
+    tint: '#181a1f',
     title: 'RemoveAnything',
     platform: 'Next.js',
     kind: 'AI web tool',
@@ -56,6 +61,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'tech-gadgets',
+    tint: '#aeb6c8',
     title: 'The Tech Gadgets',
     platform: 'Shopify',
     kind: 'Refurbished electronics store',
@@ -66,6 +72,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'farhad-khan',
+    tint: '#223328',
     title: 'Farhad Khan',
     platform: 'Next.js',
     kind: 'Athlete portfolio',
@@ -76,6 +83,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'fox-wedge',
+    tint: '#7e6f69',
     title: 'Fox & Wedge Vintage',
     platform: 'Shopify',
     kind: 'Vintage furniture store',
@@ -86,6 +94,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'stay-connected',
+    tint: '#efbcc4',
     title: 'Stay Connected',
     platform: 'Next.js',
     kind: 'Product landing site',
@@ -96,6 +105,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'hydrasphere',
+    tint: '#665e55',
     title: 'HydraSphere+',
     platform: 'Shopify',
     kind: 'Luxury skincare store',
@@ -106,6 +116,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'devil-race',
+    tint: '#262526',
     title: 'Devil Race',
     platform: 'Shopify',
     kind: 'Single-product store',
@@ -116,6 +127,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'ruhzehra',
+    tint: '#d7cab6',
     title: 'RuhZehra',
     platform: 'Shopify',
     kind: 'Fashion & jewellery store',
@@ -126,6 +138,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'manthriv',
+    tint: '#605d63',
     title: 'ManThriv',
     platform: 'Shopify',
     kind: 'Supplements store',
@@ -136,6 +149,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'shokota-powwow',
+    tint: '#c49885',
     title: 'Shokota Powwow Supply',
     platform: 'Shopify',
     kind: 'Craft supplies store',
@@ -146,6 +160,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'florarys',
+    tint: '#a29784',
     title: 'Florarys',
     platform: 'Shopify',
     kind: 'Botanical oils store',
@@ -156,6 +171,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'rhiasimone',
+    tint: '#c8bcb9',
     title: 'RhiaSimone',
     platform: 'Shopify',
     kind: 'Medical scrubs brand',
@@ -166,23 +182,25 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: '24peptides',
+    tint: '#1e1f1f',
     title: '24Peptides',
-    platform: 'Shopify',
+    platform: 'WordPress',
     kind: 'Dark catalogue store',
     description:
       'A dark, gold-accented catalogue store with benefit categories, a clear product grid and a language selector.',
     highlights: ['Benefit-based categories', 'Clear product grid', 'Language selector'],
-    tags: ['Shopify', 'Dark theme', 'Catalogue']
+    tags: ['WordPress', 'Dark theme', 'Catalogue']
   },
   {
     slug: 'sentry242',
+    tint: '#a9c3e0',
     title: 'Sentry242',
-    platform: 'Shopify',
+    platform: 'WordPress',
     kind: 'Service & lead-gen website',
     description:
       'A website for a guest-screening and property protection platform, with service pages, partner integrations and a sign-up form.',
     highlights: ['Service sections', 'Partner integrations block', 'Lead capture form'],
-    tags: ['Shopify', 'Lead generation', 'Forms']
+    tags: ['WordPress', 'Lead generation', 'Forms']
   }
 ]
 
@@ -254,11 +272,11 @@ export const PROCESS = [
   { n: '04', title: 'Launch', text: 'Testing, deployment and handover, with support available after the site goes live.' }
 ]
 
-export const TOOLS = ['Shopify', 'Liquid', 'WordPress', 'Elementor', 'Next.js', 'React', 'Wix', 'Figma', 'JavaScript', 'Vercel']
+export const TOOLS = ['Shopify', 'WordPress', 'Next.js', 'Wix', 'Webflow', 'Framer', 'Figma', 'Elementor']
 
 export const NAV = [
-  { id: 'work', label: 'Work' },
-  { id: 'services', label: 'Services' },
-  { id: 'about', label: 'About' },
-  { id: 'contact', label: 'Contact' }
+  { label: 'Work', href: '/work' },
+  { label: 'Services', href: '/#services' },
+  { label: 'About', href: '/#about' },
+  { label: 'Contact', href: '/contact' }
 ]

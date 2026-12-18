@@ -1,30 +1,29 @@
-const WORDS = ['Shopify', 'WordPress', 'Next.js', 'Wix', 'Figma to Code', 'Liquid', 'Elementor', 'React']
+import { BrandIcon } from '@/lib/icons'
+import { TOOLS } from '@/lib/data'
 
-function Row({ reverse = false }: { reverse?: boolean }) {
-  const set = (
+function Set() {
+  return (
     <div className="marquee-set">
-      {WORDS.map((w, i) => (
+      {TOOLS.map((w, i) => (
         <span key={w + i} className={i % 2 ? 'outline' : ''}>
+          <BrandIcon name={w} size={56} className="marq-ico" />
           {w}
           <b aria-hidden>✺</b>
         </span>
       ))}
     </div>
   )
-  return (
-    <div className={`marquee-row ${reverse ? 'rev' : ''}`}>
-      <div className="marquee-track">
-        {set}
-        <div aria-hidden>{set}</div>
-      </div>
-    </div>
-  )
 }
 
 export default function Marquee() {
   return (
-    <section className="marquee" aria-label="Technologies I work with">
-      <Row />
+    <section className="marquee" aria-label="Platforms and tools I work with">
+      <div className="marquee-row">
+        <div className="marquee-track">
+          <Set />
+          <div aria-hidden><Set /></div>
+        </div>
+      </div>
     </section>
   )
 }

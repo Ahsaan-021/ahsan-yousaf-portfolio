@@ -3,7 +3,10 @@ import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { SERVICES } from '@/lib/data'
 import { Reveal, SplitLines } from './Reveal'
-import { scrollToId } from '@/lib/utils'
+import Link from 'next/link'
+import { BrandChip } from '@/lib/icons'
+
+const ICONS = ['Shopify', 'Next.js', 'WordPress', 'Wix', '']
 
 export default function Services() {
   const [open, setOpen] = useState<number | null>(0)
@@ -15,7 +18,7 @@ export default function Services() {
           <SplitLines className="display" lines={['What', <>I can <em>do</em></>, 'for you']} />
           <Reveal delay={0.2}>
             <p className="lead">From a single landing page to a full online store, I take care of the design-to-code work so you can focus on your business.</p>
-            <button className="btn btn-accent" onClick={() => scrollToId('contact')} data-cursor="link">Discuss your project <span className="arrow">→</span></button>
+            <Link href="/contact" className="btn btn-accent" data-cursor="link"><span>Discuss your project</span><span className="arrow">→</span></Link>
           </Reveal>
         </div>
 
@@ -27,7 +30,7 @@ export default function Services() {
                 <div className={`acc-item ${isOpen ? 'is-open' : ''}`} role="listitem">
                   <button className="acc-head" onClick={() => setOpen(isOpen ? null : i)} aria-expanded={isOpen} aria-controls={`svc-${i}`} data-cursor="link">
                     <span className="acc-n">0{i + 1}</span>
-                    <span className="acc-title">{s.title}</span>
+                    <span className="acc-title">{ICONS[i] && <BrandChip name={ICONS[i]} size={22} />}{s.title}</span>
                     <span className="acc-plus" aria-hidden><i /><i /></span>
                   </button>
                   <AnimatePresence initial={false}>

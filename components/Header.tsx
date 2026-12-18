@@ -2,6 +2,8 @@
 import { useEffect, useState, useCallback } from 'react'
 import { flushSync } from 'react-dom'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion'
+import Link from 'next/link'
+import { usePathname, useRouter } from 'next/navigation'
 import { NAV, SITE } from '@/lib/data'
 import { lockScroll, scrollToId } from '@/lib/utils'
 import Clock from './Clock'
@@ -88,9 +90,25 @@ export default function Header() {
     return () => window.removeEventListener('keydown', onKey)
   }, [open, close])
 
-  const go = (id: string) => {
+  const pathname = usePathname()
+  const router = useRouter()
+
+  const go = (href: string) => {
+    const wait = open ? 650 : 0
     setOpen(false)
-    setTimeout(() => scrollToId(id), open ? 650 : 0)
+    const [path, hash] = href.split('#')
+    const target = path || '/'
+    setTimeout(() => {
+      if (pathname === target) {
+        if (hash) scrollToId(hash)
+        else scrollToId('top')
+      } else router.push(href)
+    }, wait)
+  }
+  const nav = (href: string) => (e: React.MouseEvent) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return
+    e.preventDefault()
+    go(href)
   }
 
   return (
@@ -101,25 +119,25 @@ export default function Header() {
         transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}
       >
         <div className="header-in">
-          <a href="#top" className="logo" onClick={(e) => { e.preventDefault(); go('top') }} data-cursor="link" aria-label="Ahsan Yousaf, home">
+          <Link href="/" className="logo" onClick={nav('/')} data-cursor="link" aria-label="Ahsan Yousaf, home">
             <span className="logo-mark">AY</span>
             <span className="logo-text">Ahsan Yousaf<sup>®</sup></span>
-          </a>
+          </Link>
 
           <nav className="nav" aria-label="Primary">
             {NAV.map((n, i) => (
-              <a key={n.id} href={`#${n.id}`} className="nav-link" onClick={(e) => { e.preventDefault(); go(n.id) }}>
+              <Link key={n.href} href={n.href} className={`nav-link ${pathname === n.href ? 'is-current' : ''}`} onClick={nav(n.href)}>
                 <span className="nav-roll"><span>{n.label}</span><span aria-hidden>{n.label}</span></span>
                 <sup>0{i + 1}</sup>
-              </a>
+              </Link>
             ))}
           </nav>
 
           <div className="header-actions">
             <ThemeToggle />
-            <a href="#contact" className="btn btn-sm btn-accent header-cta" onClick={(e) => { e.preventDefault(); go('contact') }}>
-              Let&apos;s talk
-            </a>
+            <Link href="/contact" className="btn btn-sm btn-accent header-cta" onClick={nav('/contact')}>
+              <span>Let&apos;s talk</span>
+            </Link>
             <button className={`burger ${open ? 'is-open' : ''}`} onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="menu" aria-label={open ? 'Close menu' : 'Open menu'} data-cursor="link">
               <span className="burger-label">
                 <span>Menu</span>
@@ -146,12 +164,12 @@ export default function Header() {
           >
             <div className="menu-in">
               <ul className="menu-links">
-                {[{ id: 'top', label: 'Home' }, ...NAV].map((n, i) => (
-                  <li key={n.id}>
+                {[{ href: '/', label: 'Home' }, ...NAV].map((n, i) => (
+                  <li key={n.href}>
                     <span className="mask">
                       <motion.a
-                        href={`#${n.id}`}
-                        onClick={(e) => { e.preventDefault(); go(n.id) }}
+                        href={n.href}
+                        onClick={nav(n.href)}
                         initial={{ y: '110%' }}
                         animate={{ y: 0, transition: { delay: 0.35 + i * 0.07, duration: 0.8, ease: [0.16, 1, 0.3, 1] } }}
                         exit={{ y: '110%', transition: { duration: 0.35, ease: [0.76, 0, 0.24, 1] } }}

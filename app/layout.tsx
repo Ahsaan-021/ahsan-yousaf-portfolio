@@ -4,8 +4,10 @@ import '@fontsource/instrument-serif/400.css'
 import '@fontsource/instrument-serif/400-italic.css'
 import '@fontsource-variable/jetbrains-mono'
 import './globals.css'
+import AppShell from '@/components/AppShell'
+import Footer from '@/components/Footer'
 
-const url = 'https://ahsan-yousaf.vercel.app'
+const url = 'https://ahsan-yousaf-portfolio.vercel.app'
 
 export const metadata: Metadata = {
   metadataBase: new URL(url),
@@ -66,7 +68,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <AppShell>
+          {children}
+          <Footer />
+        </AppShell>
+      </body>
     </html>
   )
 }

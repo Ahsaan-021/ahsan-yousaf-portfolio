@@ -2,7 +2,7 @@
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
 import { useEffect } from 'react'
 import { useReady } from './AppShell'
-import { scrollToId } from '@/lib/utils'
+import Link from 'next/link'
 import Clock from './Clock'
 
 const E = [0.16, 1, 0.3, 1] as const
@@ -87,12 +87,12 @@ export default function Hero() {
         </motion.div>
 
         <motion.div className="hero-cta" variants={fade(0.9)} initial="hide" animate={state}>
-          <a href="#work" className="btn btn-accent" onClick={(e) => { e.preventDefault(); scrollToId('work') }}>
-            View my work <span className="arrow">↘</span>
-          </a>
-          <a href="#contact" className="btn btn-ghost" onClick={(e) => { e.preventDefault(); scrollToId('contact') }}>
-            Get in touch
-          </a>
+          <Link href="/work" className="btn btn-accent">
+            <span>View my work</span><span className="arrow">↘</span>
+          </Link>
+          <Link href="/contact" className="btn btn-ghost">
+            <span>Get in touch</span>
+          </Link>
         </motion.div>
 
         <motion.div className="hero-stats" variants={fade(1.05)} initial="hide" animate={state}>

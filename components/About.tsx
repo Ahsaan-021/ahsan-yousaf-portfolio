@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { animate, motion, useInView, useScroll, useTransform } from 'framer-motion'
 import { TOOLS } from '@/lib/data'
+import { BrandIcon } from '@/lib/icons'
 import { Reveal, SplitLines } from './Reveal'
 
 function Count({ to, suffix = '' }: { to: number; suffix?: string }) {
@@ -60,7 +61,7 @@ export default function About() {
 
           <Reveal delay={0.2}>
             <p className="label">Toolkit</p>
-            <div className="tags">{TOOLS.map((t) => (<span key={t} className="pill">{t}</span>))}</div>
+            <div className="tags">{TOOLS.map((t) => (<span key={t} className="pill pill-brand"><BrandIcon name={t} size={15} />{t}</span>))}</div>
           </Reveal>
         </div>
       </div>

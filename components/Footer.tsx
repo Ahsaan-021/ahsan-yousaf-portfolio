@@ -1,7 +1,6 @@
 import NavLink from './NavLink'
 import { NAV, SITE } from '@/lib/data'
 import Clock from './Clock'
-import BackToTop from './BackToTop'
 
 export default function Footer() {
   return (
@@ -12,6 +11,13 @@ export default function Footer() {
             <p className="label">Navigate</p>
             <NavLink href="/">Home</NavLink>
             {NAV.map((n) => (<NavLink key={n.href} href={n.href}>{n.label}</NavLink>))}
+          </div>
+          <div className="footer-col">
+            <p className="label">Services</p>
+            <NavLink href="/#services">Web design &amp; development</NavLink>
+            <NavLink href="/#services">Local &amp; international e-commerce</NavLink>
+            <NavLink href="/#services">Social media marketing</NavLink>
+            <NavLink href="/#services">Web apps</NavLink>
           </div>
           <div className="footer-col">
             <p className="label">Connect</p>
@@ -25,14 +31,10 @@ export default function Footer() {
             <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
             <a href={`tel:${SITE.phone.replace(/\s/g, '')}`}>{SITE.phone}</a>
             <Clock className="muted" />
+            <span className="muted footer-copy">© {new Date().getFullYear()} Ahsan Yousaf</span>
           </div>
-          <BackToTop />
         </div>
         <p className="footer-name" aria-hidden>Ahsan Yousaf</p>
-        <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Ahsan Yousaf. All rights reserved.</span>
-          <span>Website developer · Pakistan · Working worldwide</span>
-        </div>
       </div>
     </footer>
   )

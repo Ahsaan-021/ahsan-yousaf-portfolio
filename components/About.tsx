@@ -4,7 +4,6 @@ import { animate, useInView } from 'framer-motion'
 import { TOOLS } from '@/lib/data'
 import { BrandIcon } from '@/lib/icons'
 import { Reveal, SplitLines } from './Reveal'
-import SecBar from './SecBar'
 
 function Count({ to, suffix = '' }: { to: number; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null)
@@ -24,7 +23,6 @@ export default function About() {
   return (
     <section id="about" className="section about" ref={ref}>
       <div className="wrap">
-        <SecBar n="03" name="About" right="Who I am" />
         <SplitLines className="display" lines={['I\u2019m Ahsan,', 'a web developer']} />
         <div className="about-grid">
           <figure className="about-visual">
@@ -46,7 +44,6 @@ export default function About() {
             </Reveal>
 
             <Reveal delay={0.15}>
-              <p className="label">Toolkit</p>
               <ul className="toolkit">{TOOLS.map((t) => (<li key={t}><BrandIcon name={t} size={18} />{t}</li>))}</ul>
             </Reveal>
           </div>

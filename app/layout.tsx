@@ -6,6 +6,7 @@ import '@fontsource-variable/jetbrains-mono'
 import './globals.css'
 import AppShell from '@/components/AppShell'
 import Footer from '@/components/Footer'
+import Floaters from '@/components/Floaters'
 
 const url = 'https://ahsan-yousaf-portfolio.vercel.app'
 
@@ -72,6 +73,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <AppShell>
           {children}
           <Footer />
+          <Floaters />
         </AppShell>
       </body>
     </html>

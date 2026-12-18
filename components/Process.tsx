@@ -2,14 +2,12 @@
 import { motion } from 'framer-motion'
 import { PROCESS } from '@/lib/data'
 import { SplitLines } from './Reveal'
-import SecBar from './SecBar'
 
 export default function Process() {
   return (
     <section className="section process alt" aria-label="How I work">
       <div className="wrap">
         <div className="section-head">
-          <SecBar n="04" name="Process" right="How I work" />
           <SplitLines className="display" lines={['How we', 'will work']} />
         </div>
         <div className="steps">

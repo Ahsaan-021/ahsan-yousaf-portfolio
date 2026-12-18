@@ -5,7 +5,6 @@ import { SERVICES } from '@/lib/data'
 import { Reveal, SplitLines } from './Reveal'
 import Link from 'next/link'
 import { BrandIcon } from '@/lib/icons'
-import SecBar from './SecBar'
 
 const ICONS = ['Shopify', 'Next.js', 'WordPress', 'Wix', '']
 
@@ -14,7 +13,6 @@ export default function Services() {
   return (
     <section id="services" className="section services alt">
       <div className="wrap">
-        <SecBar n="02" name="Services" right="What I do" />
         <SplitLines className="display" lines={['What I can', 'do for you']} />
         <div className="services-grid">
           <div className="services-intro">

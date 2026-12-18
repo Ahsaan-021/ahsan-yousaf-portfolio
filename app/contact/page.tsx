@@ -24,7 +24,7 @@ export default function ContactPage() {
     <main id="top" className="page">
       <section className="section page-head contact-head">
         <div className="wrap">
-          <p className="label"><span className="dot" /> Contact</p>
+          
           <SplitLines as="h1" className="display huge" lines={['Let\u2019s build', <>something <em>great.</em></>]} />
           <p className="lead page-lead">Tell me about your project, goals and timeline. I usually reply within a day.</p>
         </div>

@@ -1,10 +1,9 @@
 'use client'
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
+import { motion, useMotionValue, useSpring, useTransform, type MotionValue } from 'framer-motion'
 import { useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { useReady } from './AppShell'
-import Clock from './Clock'
-import { BrandIcon } from '@/lib/icons'
+import { BrandChip } from '@/lib/icons'
 
 const E = [0.16, 1, 0.3, 1] as const
 
@@ -28,7 +27,6 @@ const ICONS = [
   { n: 'Next.js', c: 'i2' },
   { n: 'WordPress', c: 'i3' },
   { n: 'Wix', c: 'i4' },
-  { n: 'Figma', c: 'i5' },
 ]
 
 function Word({ text, cls }: { text: string; cls: string }) {
@@ -47,6 +45,32 @@ function Word({ text, cls }: { text: string; cls: string }) {
         ))}
       </span>
     </span>
+  )
+}
+
+
+function Icon({ ic, i, ready, sx, sy }: { ic: { n: string; c: string }; i: number; ready: boolean; sx: MotionValue<number>; sy: MotionValue<number> }) {
+  const depth = 8 + (i % 3) * 5
+  const x = useTransform(sx, (v) => v * depth)
+  const y = useTransform(sy, (v) => v * depth)
+  return (
+    <motion.div
+      className={`hx-ico ${ic.c}`}
+      style={{ x, y }}
+      initial={{ opacity: 0, scale: 0.3 }}
+      animate={ready ? { opacity: 1, scale: 1 } : {}}
+      whileHover={{ scale: 1.12 }}
+      transition={{ delay: 1 + i * 0.12, type: 'spring', stiffness: 220, damping: 14 }}
+      title={ic.n}
+    >
+      <motion.span
+        style={{ display: 'grid' }}
+        animate={{ y: [0, -7, 0] }}
+        transition={{ duration: 4 + i * 0.7, repeat: Infinity, ease: 'easeInOut' }}
+      >
+        <BrandChip name={ic.n} size={26} />
+      </motion.span>
+    </motion.div>
   )
 }
 
@@ -133,12 +157,6 @@ export default function Hero() {
       <div className="hx-lens" ref={lens} aria-hidden />
 
       <div className="hx-in">
-        <motion.p className="hx-top" variants={fade(0.5, 10)} initial="hide" animate={state}>
-          <i className="live" /> Available for new projects
-          <span className="hx-time"><Clock /></span>
-          <span className="hx-hint">Move your cursor · drag the icons</span>
-        </motion.p>
-
         <div className="hx-stage">
           <motion.h1 className="hx-name" aria-label="Ahsan Yousaf" initial="hide" animate={state}>
             <Word text="Ahsan" cls="a" />
@@ -152,34 +170,12 @@ export default function Hero() {
             initial="hide"
             animate={state}
           >
-            <img src="/me/hero-cut.webp" alt="Ahsan Yousaf, website developer" width={753} height={1284} fetchPriority="high" />
+            <img src="/me/hero-cut.webp" alt="Ahsan Yousaf, website developer" width={753} height={1176} fetchPriority="high" />
           </motion.div>
+          {ICONS.map((ic, i) => (
+            <Icon key={ic.n} ic={ic} i={i} ready={ready} sx={sx} sy={sy} />
+          ))}
         </div>
-
-        {ICONS.map((ic, i) => (
-          <motion.div
-            key={ic.n}
-            className={`hx-ico ${ic.c}`}
-            drag
-            dragConstraints={root}
-            dragElastic={0.2}
-            dragMomentum={false}
-            whileHover={{ scale: 1.18 }}
-            whileTap={{ scale: 1.3 }}
-            initial={{ opacity: 0, scale: 0.3 }}
-            animate={ready ? { opacity: 1, scale: 1 } : {}}
-            transition={{ delay: 1 + i * 0.12, type: 'spring', stiffness: 220, damping: 14 }}
-            title={ic.n}
-          >
-            <motion.span
-              style={{ display: 'grid' }}
-              animate={{ y: [0, -9, 0] }}
-              transition={{ duration: 4 + i * 0.7, repeat: Infinity, ease: 'easeInOut' }}
-            >
-              <BrandIcon name={ic.n} size={44} />
-            </motion.span>
-          </motion.div>
-        ))}
 
         <motion.div className="hx-copy" variants={fade(0.75)} initial="hide" animate={state}>
           <p className="hx-lead">Website developer. I build fast, clean websites and online stores in Shopify, WordPress, Next.js and Wix.</p>

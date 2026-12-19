@@ -41,8 +41,7 @@ export async function POST(req: Request) {
       html: `<div style="font-family:Arial,sans-serif;line-height:1.6"><h2 style="margin:0 0 12px">New enquiry from your portfolio</h2><p><b>Name:</b> ${esc(name)}<br><b>Email:</b> ${esc(email || '-')}<br><b>Project:</b> ${esc(type || '-')}</p><p style="white-space:pre-wrap;border-left:3px solid #ff4f1f;padding-left:12px">${esc(msg)}</p></div>`,
     })
     console.log('mail sent', { accepted: info.accepted, rejected: info.rejected, response: info.response })
-    const mask = (x: string) => x.replace(/^(.{3}).*(@.*)$/, '$1***$2')
-    return NextResponse.json({ ok: true, to: mask(to), from: mask(user), accepted: info.accepted.length, rejected: info.rejected.length })
+    return NextResponse.json({ ok: true })
   } catch (e) {
     console.error('mail error', e)
     return NextResponse.json({ ok: false, error: 'Could not send right now. Please use WhatsApp or email directly.' }, { status: 500 })

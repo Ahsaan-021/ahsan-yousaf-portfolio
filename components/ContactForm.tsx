@@ -10,7 +10,6 @@ export default function ContactForm() {
   const [sent, setSent] = useState(false)
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState(false)
-  const [info, setInfo] = useState('')
 
   const read = (form: HTMLFormElement) => {
     const f = new FormData(form)
@@ -29,7 +28,7 @@ export default function ContactForm() {
       const r = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...d, website: String(new FormData(form).get('website') || '') }) })
       const j = await r.json().catch(() => ({}))
       if (!r.ok || !j.ok) setErr(j.error || 'Could not send right now. Please use WhatsApp or email directly.')
-      else { setSent(true); setInfo(`Sent from ${j.from} to ${j.to} (accepted: ${j.accepted}, rejected: ${j.rejected})`); form.reset() }
+      else { setSent(true); form.reset() }
     } catch {
       setErr('Network error. Please try again or use WhatsApp.')
     }
@@ -71,7 +70,7 @@ export default function ContactForm() {
                 <button type="submit" disabled={busy} className="btn btn-accent" data-cursor="link"><span>{busy ? 'Sending…' : 'Send message'}</span><span className="arrow">→</span></button>
                 <button type="button" className="btn btn-ghost btn-wa" onClick={(e) => whatsapp((e.currentTarget as HTMLButtonElement).form)} data-cursor="link"><BrandIcon name="WhatsApp" size={18} mono /><span>WhatsApp</span></button>
               </div>
-              {sent ? <p className="form-ok" role="status">Thanks! Your message has been sent. I will get back to you soon.{info && <><br /><small>{info}</small></>}</p> : <p className="form-note">Your message goes straight to my inbox. Prefer chat? Use WhatsApp.</p>}
+              {sent ? <p className="form-ok" role="status">Thanks! Your message has been sent. I will get back to you soon.</p> : <p className="form-note">Your message goes straight to my inbox. Prefer chat? Use WhatsApp.</p>}
             </form>
           </Reveal>
   )

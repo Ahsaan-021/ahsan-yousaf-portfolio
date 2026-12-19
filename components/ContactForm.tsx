@@ -9,6 +9,7 @@ const TYPES = ['Shopify store', 'WordPress website', 'Wix website', 'Next.js web
 export default function ContactForm() {
   const [sent, setSent] = useState(false)
   const [err, setErr] = useState('')
+  const [busy, setBusy] = useState(false)
 
   const read = (form: HTMLFormElement) => {
     const f = new FormData(form)
@@ -16,13 +17,22 @@ export default function ContactForm() {
   }
   const text = (d: ReturnType<typeof read>) => `Hi Ahsan, I'm ${d.name}.\nProject: ${d.type}\n\n${d.msg}${d.email ? `\n\nReply to: ${d.email}` : ''}`
 
-  const submit = (e: FormEvent<HTMLFormElement>) => {
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    const d = read(e.currentTarget)
+    const form = e.currentTarget
+    const d = read(form)
     if (!d.name || !d.msg) return setErr('Please add your name and a short message.')
     setErr('')
-    window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(`New project: ${d.type}`)}&body=${encodeURIComponent(text(d))}`
-    setSent(true)
+    setBusy(true)
+    try {
+      const r = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...d, website: String(new FormData(form).get('website') || '') }) })
+      const j = await r.json().catch(() => ({}))
+      if (!r.ok || !j.ok) setErr(j.error || 'Could not send right now. Please use WhatsApp or email directly.')
+      else { setSent(true); form.reset() }
+    } catch {
+      setErr('Network error. Please try again or use WhatsApp.')
+    }
+    setBusy(false)
   }
 
   const whatsapp = (form: HTMLFormElement | null) => {
@@ -36,6 +46,7 @@ export default function ContactForm() {
   return (
     <Reveal delay={0.1} className="form-wrap">
             <form className="form" onSubmit={submit} noValidate>
+              <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
               <label>
                 <span>Your name *</span>
                 <input name="name" type="text" autoComplete="name" placeholder="John Carter" required />
@@ -56,10 +67,10 @@ export default function ContactForm() {
               </label>
               {err && <p className="form-err" role="alert">{err}</p>}
               <div className="form-actions">
-                <button type="submit" className="btn btn-accent" data-cursor="link"><span>Send by email</span><span className="arrow">→</span></button>
+                <button type="submit" disabled={busy} className="btn btn-accent" data-cursor="link"><span>{busy ? 'Sending…' : 'Send message'}</span><span className="arrow">→</span></button>
                 <button type="button" className="btn btn-ghost btn-wa" onClick={(e) => whatsapp((e.currentTarget as HTMLButtonElement).form)} data-cursor="link"><BrandIcon name="WhatsApp" size={18} mono /><span>WhatsApp</span></button>
               </div>
-              <p className="form-note">{sent ? 'Your email app should have opened. If not, write to ' + SITE.email : 'Opens your email app or WhatsApp with the message ready to send.'}</p>
+              {sent ? <p className="form-ok" role="status">Thanks! Your message has been sent. I will get back to you soon.</p> : <p className="form-note">Your message goes straight to my inbox. Prefer chat? Use WhatsApp.</p>}
             </form>
           </Reveal>
   )

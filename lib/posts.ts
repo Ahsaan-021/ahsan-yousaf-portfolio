@@ -5,6 +5,7 @@ export type Block =
   | { t: 'ul'; items: string[] }
   | { t: 'ol'; items: string[] }
   | { t: 'tip'; text: string }
+  | { t: 'fig'; kind: 'steps' | 'compare'; title: string; items: string[]; items2?: string[]; label1?: string; label2?: string }
 
 export type Post = {
   slug: string
@@ -33,7 +34,7 @@ export const CAT_DESC: Record<Category, string> = {
 }
 
 export const readingMinutes = (p: Post) => {
-  const words = p.body.map((b) => ('text' in b ? b.text : b.items.join(' '))).join(' ').split(/\s+/).length
+  const words = p.body.map((b) => ('text' in b ? b.text : 'items' in b ? b.items.join(' ') : '')).join(' ').split(/\s+/).length
   return Math.max(3, Math.round(words / 200))
 }
 
@@ -50,6 +51,7 @@ export const POSTS: Post[] = [
     body: [
       { t: 'p', text: 'Shoppers decide within seconds whether a store feels trustworthy. When the first screen takes too long, many of them leave without scrolling. Speed is also a ranking and ad-quality factor, so a slow store costs you twice: fewer visitors and fewer sales from the visitors you pay for.' },
       { t: 'p', text: 'After building and fixing hundreds of stores, I have learned that most slow Shopify sites suffer from the same handful of problems. Here is my checklist, in the order I work through it.' },
+      { t: 'fig', kind: 'steps', title: 'My speed-fix order', items: ['Measure', 'Remove unused apps', 'Fix images', 'Defer scripts', 'Test on a phone'] },
       { t: 'h2', text: '1. Measure before you touch anything' },
       { t: 'p', text: 'Run your home page, a collection page and a product page through Google PageSpeed Insights, and note the mobile scores. Mobile is what most customers use, and it is the harder test. Write the numbers down so you can prove each change helped.' },
       { t: 'h2', text: '2. Remove apps you do not use' },
@@ -84,6 +86,7 @@ export const POSTS: Post[] = [
     keywords: ['Figma to Shopify', 'Figma to Shopify theme', 'Shopify theme development', 'Shopify developer'],
     body: [
       { t: 'p', text: 'A beautiful design in Figma is only the start. To make it work as a live Shopify store, the layout has to become a theme your team can edit without breaking anything. This is how I turn a design into a pixel-perfect, editable store.' },
+      { t: 'fig', kind: 'steps', title: 'Design to live store', items: ['Review file', 'Plan sections', 'Build theme', 'Responsive QA', 'Launch'] },
       { t: 'h2', text: 'Step 1: Review the design file' },
       { t: 'p', text: 'Before writing code I go through every page and state in the file. I look for missing mobile layouts, unclear hover states, inconsistent spacing and anything that cannot be built the way it is drawn. Raising these early saves days of rework later.' },
       { t: 'h2', text: 'Step 2: Decide what is editable' },
@@ -112,6 +115,7 @@ export const POSTS: Post[] = [
     keywords: ['Elementor vs custom theme', 'WordPress developer', 'Elementor website', 'custom WordPress theme'],
     body: [
       { t: 'p', text: 'This is one of the first questions clients ask me. The honest answer is that neither option is always better. The right choice depends on your budget, your timeline and how you plan to manage the site.' },
+      { t: 'fig', kind: 'compare', title: 'Quick comparison', label1: 'Elementor', items: ['Faster to build', 'Easy visual editing', 'Lower cost'], label2: 'Custom theme', items2: ['Leaner code', 'Unique features', 'Long-term control'] },
       { t: 'h2', text: 'Where Elementor shines' },
       { t: 'ul', items: ['Fast to build and easy to adjust visually, which keeps cost and timeline down', 'Non-technical team members can edit pages themselves', 'Large library of widgets and templates, plus plenty of developers who know it', 'Ideal for brochure sites, local businesses and landing pages'] },
       { t: 'h2', text: 'Where Elementor needs care' },
@@ -136,6 +140,7 @@ export const POSTS: Post[] = [
     keywords: ['Wix website developer', 'is Wix good for business', 'Wix vs WordPress', 'Wix website design'],
     body: [
       { t: 'p', text: 'I build websites on Wix, WordPress, Shopify and Next.js, so I have no reason to push one platform. Here is a fair look at where Wix works well and where it does not.' },
+      { t: 'fig', kind: 'compare', title: 'Wix at a glance', label1: 'Good for', items: ['Small service businesses', 'Portfolios', 'Quick launches'], label2: 'Look elsewhere for', items2: ['Large online stores', 'Complex custom features', 'Web apps'] },
       { t: 'h2', text: 'What Wix does well' },
       { t: 'ul', items: ['Fast launch: hosting, security and updates are handled for you', 'Visual editor that business owners can learn quickly', 'Good built-in tools for bookings, simple stores, forms and email', 'Predictable monthly cost with fewer technical surprises'] },
       { t: 'h2', text: 'Where Wix is limited' },
@@ -160,6 +165,7 @@ export const POSTS: Post[] = [
     keywords: ['Next.js vs WordPress', 'Next.js developer', 'Next.js website', 'WordPress vs custom website'],
     body: [
       { t: 'p', text: 'WordPress is a content management system with a huge ecosystem. Next.js is a framework that developers use to build custom, fast websites and web apps. Neither is better in every case. Here is how to think about the choice.' },
+      { t: 'fig', kind: 'compare', title: 'Which one fits?', label1: 'WordPress', items: ['Content-first sites', 'Easy editing', 'Plugins for common needs'], label2: 'Next.js', items2: ['Custom features', 'Maximum speed control', 'App-like experience'] },
       { t: 'h2', text: 'Choose WordPress when…' },
       { t: 'ul', items: ['You want to publish and edit content easily, such as a blog, news or service pages', 'You need a working site quickly, with plugins for forms, SEO and bookings', 'Your budget is moderate and your needs are standard', 'Several non-technical people will manage the site'] },
       { t: 'h2', text: 'Choose Next.js when…' },
@@ -186,6 +192,7 @@ export const POSTS: Post[] = [
     keywords: ['on-page SEO checklist', 'small business SEO', 'website SEO', 'technical SEO basics'],
     body: [
       { t: 'p', text: 'Good SEO is not a trick. It is a website that is clear for people and easy for search engines to understand. These are the on-page basics I set up on the sites I build, and you can check them on your own site today.' },
+      { t: 'fig', kind: 'steps', title: 'SEO basics in order', items: ['One topic per page', 'Title and headings', 'Useful content', 'Fast on mobile', 'Sitemap'] },
       { t: 'h2', text: '1. One clear topic per page' },
       { t: 'p', text: 'Each page should target one main idea, such as one service in one location. Pages that try to rank for everything usually rank for nothing.' },
       { t: 'h2', text: '2. A unique title and description' },

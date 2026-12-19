@@ -1,5 +1,6 @@
 'use client'
 import { useRef, useState, useEffect } from 'react'
+import Link from 'next/link'
 import { REVIEWS } from '@/lib/reviews'
 import { Reveal, SplitLines } from './Reveal'
 
@@ -18,7 +19,6 @@ export default function Reviews() {
     el.addEventListener('scroll', on, { passive: true })
     return () => el.removeEventListener('scroll', on)
   }, [])
-  if (!n) return null
   const go = (d: number) => {
     const el = ref.current
     const c = el?.children[0] as HTMLElement | undefined
@@ -29,11 +29,14 @@ export default function Reviews() {
       <div className="wrap">
         <div className="rv-head">
           <SplitLines as="h2" className="display" lines={['Client', 'reviews']} />
-          <div className="rv-arrows">
+          {n ? <div className="rv-arrows">
             <button className="rv-btn" aria-label="Previous review" onClick={() => go(-1)}>←</button>
             <button className="rv-btn" aria-label="Next review" onClick={() => go(1)}>→</button>
-          </div>
+          </div> : null}
         </div>
+        {!n ? (
+          <Reveal><div className="rv-empty"><p className="lead">Client reviews are being collected from my recent projects and will appear here soon.</p><Link href="/contact" className="btn btn-ghost"><span>Work with me</span></Link></div></Reveal>
+        ) : (
         <Reveal>
           <div className="rv-track" ref={ref}>
             {REVIEWS.map((r, k) => (
@@ -46,6 +49,7 @@ export default function Reviews() {
           </div>
           <div className="rv-dots" aria-hidden>{REVIEWS.map((_, k) => <span key={k} className={k === i ? 'on' : ''} />)}</div>
         </Reveal>
+        )}
       </div>
     </section>
   )

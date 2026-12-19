@@ -179,10 +179,11 @@ export default function Hero() {
         </div>
 
         <motion.div className="hx-copy" variants={fade(0.75)} initial="hide" animate={state}>
+          <p className="hx-avail"><i /> Available for new projects</p>
           <p className="hx-lead">Website developer. I build fast, clean websites and online stores in Shopify, WordPress, Next.js and Wix.</p>
           <div className="hx-cta">
             <Link href="/work" className="btn btn-accent"><span>View my work</span><span className="arrow">↘</span></Link>
-            <Link href="/contact" className="btn btn-ghost"><span>Get in touch</span></Link>
+            <Link href="/contact" className="btn btn-ghost"><span>Hire me</span></Link>
           </div>
         </motion.div>
 

@@ -8,25 +8,34 @@ import './globals.css'
 import AppShell from '@/components/AppShell'
 import Footer from '@/components/Footer'
 import Floaters from '@/components/Floaters'
+import { SITE_URL } from '@/lib/seo'
 
-const url = 'https://ahsan-yousaf-portfolio.vercel.app'
+const url = SITE_URL
+const TITLE = 'Ahsan Yousaf: Shopify, WordPress, Next.js & Wix Developer'
+const DESC = 'Website developer with 5+ years of experience and 400+ projects. I build fast Shopify stores, WordPress and Wix websites and Next.js web apps. See my work and get in touch.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(url),
-  title: 'Ahsan Yousaf | Website Developer: Shopify, WordPress, Next.js & Wix',
-  description:
-    'Ahsan Yousaf is a website developer building fast, beautiful Shopify stores, WordPress and Wix websites and Next.js web apps. 5+ years of experience. View the portfolio and get in touch.',
-  keywords: ['Shopify developer', 'Next.js developer', 'WordPress developer', 'Wix developer', 'Figma to Shopify', 'website developer Pakistan', 'freelance web developer'],
-  authors: [{ name: 'Ahsan Yousaf' }],
+  title: { default: TITLE, template: '%s | Ahsan Yousaf' },
+  description: DESC,
+  applicationName: 'Ahsan Yousaf Portfolio',
+  category: 'technology',
+  keywords: ['Shopify developer', 'Next.js developer', 'WordPress developer', 'Wix developer', 'Figma to Shopify', 'Shopify theme customization', 'e-commerce website developer', 'freelance web developer', 'website developer Pakistan', 'hire Shopify developer'],
+  authors: [{ name: 'Ahsan Yousaf', url }],
+  creator: 'Ahsan Yousaf',
+  alternates: { canonical: '/' },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 } },
   openGraph: {
-    title: 'Ahsan Yousaf | Website Developer',
-    description: 'Shopify, WordPress, Next.js and Wix websites that look custom and load fast.',
+    title: TITLE,
+    description: DESC,
     url,
     siteName: 'Ahsan Yousaf',
+    locale: 'en_US',
     type: 'website',
-    images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'Ahsan Yousaf, website developer' }]
+    images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'Ahsan Yousaf, Shopify, WordPress, Next.js and Wix developer' }]
   },
-  twitter: { card: 'summary_large_image', title: 'Ahsan Yousaf | Website Developer', description: 'Shopify, WordPress, Next.js and Wix websites.', images: ['/og.jpg'] }
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESC, images: ['/og.jpg'] },
+  formatDetection: { telephone: false, email: false, address: false }
 }
 
 export const viewport: Viewport = {
@@ -49,17 +58,47 @@ const bootScript = `
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Ahsan Yousaf',
-  jobTitle: 'Website Developer',
-  url,
-  email: 'mailto:meahsanyousaf@gmail.com',
-  telephone: '+92 309 8298812',
-  knowsAbout: ['Shopify', 'WordPress', 'Next.js', 'Wix', 'Web development'],
-  sameAs: [
-    'https://www.linkedin.com/in/ahsan-yousaf-09b42a258',
-    'https://www.instagram.com/ahsaan_yousaf22',
-    'https://www.facebook.com/ahsaanyousaf22'
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${url}/#person`,
+      name: 'Ahsan Yousaf',
+      jobTitle: 'Website Developer',
+      description: DESC,
+      url,
+      image: `${url}/og.jpg`,
+      email: 'mailto:meahsanyousaf@gmail.com',
+      telephone: '+92 309 8298812',
+      nationality: 'Pakistani',
+      knowsAbout: ['Shopify', 'WordPress', 'Next.js', 'Wix', 'Figma to Shopify', 'E-commerce', 'Web development'],
+      sameAs: [
+        'https://www.linkedin.com/in/ahsan-yousaf-09b42a258',
+        'https://www.instagram.com/ahsaan_yousaf22',
+        'https://www.facebook.com/ahsaanyousaf22'
+      ]
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${url}/#website`,
+      url,
+      name: 'Ahsan Yousaf',
+      inLanguage: 'en',
+      publisher: { '@id': `${url}/#person` }
+    },
+    {
+      '@type': 'ProfessionalService',
+      '@id': `${url}/#service`,
+      name: 'Ahsan Yousaf, Web Development Services',
+      url,
+      image: `${url}/og.jpg`,
+      founder: { '@id': `${url}/#person` },
+      areaServed: 'Worldwide',
+      email: 'meahsanyousaf@gmail.com',
+      telephone: '+92 309 8298812',
+      priceRange: '$$',
+      serviceType: ['Shopify development', 'WordPress development', 'Next.js web apps', 'Wix website design', 'E-commerce website development'],
+      address: { '@type': 'PostalAddress', addressCountry: 'PK' }
+    }
   ]
 }
 

@@ -6,9 +6,10 @@ import Clock from '@/components/Clock'
 import { Reveal, SplitLines } from '@/components/Reveal'
 
 export const metadata: Metadata = {
-  title: 'Contact | Ahsan Yousaf',
+  title: 'Contact: Start Your Web Project',
   description: 'Start a project with Ahsan Yousaf. Email, call or message on WhatsApp to talk about your Shopify, WordPress, Next.js or Wix website.',
-  alternates: { canonical: '/contact' }
+  alternates: { canonical: '/contact' },
+  openGraph: { title: 'Contact Ahsan Yousaf', description: 'Talk about your Shopify, WordPress, Next.js or Wix website.', url: '/contact', type: 'website', images: [{ url: '/og.jpg', width: 1200, height: 630 }] }
 }
 
 const CHANNELS = [

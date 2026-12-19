@@ -158,7 +158,8 @@ export default function Hero() {
 
       <div className="hx-in">
         <div className="hx-stage">
-          <motion.h1 className="hx-name" aria-label="Ahsan Yousaf" initial="hide" animate={state}>
+          <motion.h1 className="hx-name" initial="hide" animate={state}>
+            <span className="sr-only">Ahsan Yousaf, Shopify, WordPress, Next.js and Wix website developer</span>
             <Word text="Ahsan" cls="a" />
             <Word text="Yousaf" cls="b" />
           </motion.h1>

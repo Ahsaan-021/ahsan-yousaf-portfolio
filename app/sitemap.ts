@@ -1,10 +1,10 @@
 import type { MetadataRoute } from 'next'
-const base = 'https://ahsan-yousaf-portfolio.vercel.app'
+import { SITE_URL } from '@/lib/seo'
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date()
+  const last = new Date('2026-12-19')
   return [
-    { url: base, lastModified: now, changeFrequency: 'monthly', priority: 1 },
-    { url: `${base}/work`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${base}/contact`, lastModified: now, changeFrequency: 'yearly', priority: 0.6 }
+    { url: SITE_URL, lastModified: last, changeFrequency: 'monthly', priority: 1 },
+    { url: `${SITE_URL}/work`, lastModified: last, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${SITE_URL}/contact`, lastModified: last, changeFrequency: 'yearly', priority: 0.6 }
   ]
 }

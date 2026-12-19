@@ -1,4 +1,5 @@
 'use client'
+import { SHOT_SIZE } from '@/lib/shots'
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -26,7 +27,7 @@ function Modal({ project, index, onClose, onNext }: { project: Project; index: n
         <div className="modal-shot-wrap">
           <div className="browser-bar"><i /><i /><i /><span>{project.title}</span></div>
           <div className="modal-shot" data-lenis-prevent>
-            <img src={`/work/${project.slug}.webp`} alt={`${project.title} full website screenshot`} />
+            <img src={`/work/${project.slug}.webp`} alt={`${project.title} full website screenshot`} width={SHOT_SIZE[project.slug]?.[0] ?? 1100} height={SHOT_SIZE[project.slug]?.[1] ?? 2400} />
           </div>
         </div>
         <div className="modal-info" data-lenis-prevent>
@@ -87,7 +88,7 @@ export default function ProjectGrid({ limit, compact = false, showAllLink = fals
             <article key={p.slug} className="card" style={{ animationDelay: `${(i % 3) * 70}ms` }}>
               <button className="card-btn" onClick={() => setActive(p.slug)} data-cursor="view" aria-label={`Open ${p.title} project details`}>
                 <span className="shot">
-                  <img src={`/work/${p.slug}.webp`} alt={`${p.title} website preview`} loading="lazy" decoding="async" />
+                  <img src={`/work/${p.slug}.webp`} alt={`${p.title}: ${p.platform} ${p.kind.toLowerCase()} website built by Ahsan Yousaf`} width={SHOT_SIZE[p.slug]?.[0] ?? 1100} height={SHOT_SIZE[p.slug]?.[1] ?? 2400} loading="lazy" decoding="async" />
                   <span className="shot-badge"><BrandIcon name={p.platform} size={14} />{p.platform}</span>
                   <span className="shot-view" aria-hidden>View project</span>
                 </span>

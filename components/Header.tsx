@@ -1,4 +1,5 @@
 'use client'
+import LogoMark from '@/components/LogoMark'
 import { useEffect, useState, useCallback } from 'react'
 import { flushSync } from 'react-dom'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion'
@@ -120,7 +121,7 @@ export default function Header() {
       >
         <div className="header-in">
           <Link href="/" className="logo" onClick={nav('/')} data-cursor="link" aria-label="Ahsan Yousaf, home">
-            <span className="logo-mark">AY</span>
+            <LogoMark className="logo-mark" />
             <span className="logo-text">Ahsan Yousaf<sup>®</sup></span>
           </Link>
 

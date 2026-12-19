@@ -91,6 +91,7 @@ const jsonLd = {
       name: 'Ahsan Yousaf, Web Development Services',
       url,
       image: `${url}/og.jpg`,
+      logo: `${url}/logo.png`,
       founder: { '@id': `${url}/#person` },
       areaServed: 'Worldwide',
       email: 'meahsanyousaf@gmail.com',

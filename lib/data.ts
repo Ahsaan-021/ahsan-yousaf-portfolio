@@ -228,6 +228,8 @@ export const PROJECTS: Project[] = orderProjects(RAW)
 
 export const SERVICES = [
   {
+    group: 'platform',
+    icon: 'Shopify',
     title: 'Shopify Development',
     desc: 'Custom storefronts built to convert. From a Figma mockup or a blank page to a fast, polished Shopify store.',
     points: [
@@ -240,18 +242,8 @@ export const SERVICES = [
     tags: ['Liquid', 'Theme customization', 'Figma to Shopify']
   },
   {
-    title: 'Next.js Web Apps',
-    desc: 'Fast, modern websites and web apps built with Next.js and React, deployed on Vercel.',
-    points: [
-      'Marketing sites and portfolios',
-      'Web tools and dashboards',
-      'SEO-friendly rendering',
-      'Smooth animations and interactions',
-      'Vercel deployment and updates'
-    ],
-    tags: ['Next.js', 'React', 'Vercel']
-  },
-  {
+    group: 'platform',
+    icon: 'WordPress',
     title: 'WordPress Development',
     desc: 'Flexible WordPress websites that look custom and that you can manage yourself.',
     points: [
@@ -264,6 +256,8 @@ export const SERVICES = [
     tags: ['WordPress', 'Elementor', 'CMS']
   },
   {
+    group: 'platform',
+    icon: 'Wix',
     title: 'Wix Websites',
     desc: 'Clean, quick-to-launch business websites on Wix, tailored beyond the template.',
     points: [
@@ -275,6 +269,35 @@ export const SERVICES = [
     tags: ['Wix', 'Business sites']
   },
   {
+    group: 'platform',
+    icon: 'CMS',
+    title: 'Other CMS Platforms',
+    desc: 'Every project is different. I start by understanding your goals, your content and who will manage the site, then work in the CMS that fits, or the dedicated CMS you already use.',
+    points: [
+      'A short discovery chat about your project first',
+      'Webflow, Framer and other CMS platforms on request',
+      'Content structure your team can edit with confidence',
+      'Migration from an old CMS to a better fit'
+    ],
+    tags: ['Webflow', 'Framer', 'Dedicated CMS']
+  },
+  {
+    group: 'platform',
+    icon: 'Next.js',
+    title: 'Next.js Web Apps',
+    desc: 'Fast, modern websites and web apps built with Next.js and React, deployed on Vercel.',
+    points: [
+      'Marketing sites and portfolios',
+      'Web tools and dashboards',
+      'SEO-friendly rendering',
+      'Smooth animations and interactions',
+      'Vercel deployment and updates'
+    ],
+    tags: ['Next.js', 'React', 'Vercel']
+  },
+  {
+    group: 'platform',
+    icon: 'Speed',
     title: 'Speed, SEO & Support',
     desc: 'Keeping your website fast, easy to find and running smoothly after launch.',
     points: [
@@ -284,6 +307,48 @@ export const SERVICES = [
       'Ongoing support when you need it'
     ],
     tags: ['Performance', 'SEO', 'Maintenance']
+  },
+  {
+    group: 'service',
+    icon: 'Design',
+    title: 'Website Design From Scratch',
+    desc: 'A brand-new website designed around your business, audience and goals, then built on the platform that suits you.',
+    points: [
+      'Goals, sitemap and page structure',
+      'Custom design in Figma or directly in code',
+      'Responsive layouts for phone, tablet and desktop',
+      'Copy-ready sections and clear calls to action',
+      'Built and launched on your chosen platform'
+    ],
+    tags: ['Design', 'Figma', 'New website']
+  },
+  {
+    group: 'service',
+    icon: 'Redesign',
+    title: 'Website Redesign',
+    desc: 'Give an outdated site a modern look and a clearer structure, without losing the search visibility you already have.',
+    points: [
+      'Review of what works and what does not',
+      'Fresh design, navigation and page layouts',
+      'Content and URL mapping to protect SEO',
+      'Faster, mobile-friendly rebuild',
+      'Safe launch with redirects'
+    ],
+    tags: ['Redesign', 'Migration', 'SEO safe']
+  },
+  {
+    group: 'service',
+    icon: 'CRO',
+    title: 'CRO for E-commerce Stores',
+    desc: 'Small, tested improvements that turn more of your store visitors into buyers.',
+    points: [
+      'Product page, cart and checkout review',
+      'Clearer offers, trust signals and calls to action',
+      'Mobile shopping experience fixes',
+      'Page speed improvements that help conversion',
+      'A prioritised list of changes to test'
+    ],
+    tags: ['Conversion', 'Shopify', 'Store audit']
   }
 ]
 

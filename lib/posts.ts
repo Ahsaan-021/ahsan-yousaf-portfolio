@@ -15,10 +15,11 @@ export type Post = {
   date: string
   updated?: string
   keywords: string[]
+  coverText?: string
   body: Block[]
 }
 
-export const CATEGORIES = ['Shopify', 'WordPress', 'Wix', 'Next.js', 'SEO & Speed'] as const
+export const CATEGORIES = ['Shopify', 'WordPress', 'Wix', 'Next.js', 'Web Design', 'CRO', 'SEO & Speed', 'AI Tools'] as const
 export type Category = (typeof CATEGORIES)[number]
 
 export const catSlug = (c: string) => c.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
@@ -30,6 +31,9 @@ export const CAT_DESC: Record<Category, string> = {
   WordPress: 'WordPress and Elementor guides: choosing a theme, building fast business sites and avoiding the mistakes that slow them down.',
   Wix: 'Honest advice on Wix for business websites: what it does well, where it limits you and when to choose something else.',
   'Next.js': 'Next.js explained for business owners and developers: when it beats WordPress, how it helps speed and SEO, and what it costs you.',
+  'Web Design': 'Web design guides: how a new website is planned and designed from scratch, and how to redesign an old one without losing traffic.',
+  CRO: 'Conversion rate optimization for online stores: practical changes to product pages, carts and checkout that help more visitors buy.',
+  'AI Tools': 'Plain-English looks at new AI models and what they mean for web developers and business owners, with sources and honest limits.',
   'SEO & Speed': 'Practical on-page SEO and website speed checklists that small businesses can apply before spending money on ads.'
 }
 
@@ -216,6 +220,165 @@ export const POSTS: Post[] = [
       { t: 'h2', text: '11. Clear contact options' },
       { t: 'p', text: 'Visitors who find you should be able to contact you in seconds. A simple form, an email and a phone or WhatsApp link on every key page makes the traffic you earn actually convert.' },
       { t: 'tip', text: 'Want a quick review of your site against this list? Send me the link and I will point out the top fixes.' }
+    ]
+  },
+
+  {
+    slug: 'gpt-6-3-astra-for-web-development',
+    title: 'GPT-6.3 Astra for Web Development: What Is New and How to Use It',
+    excerpt: 'OpenAI released GPT-6.3 Astra on December 11, 2026. Here is what it adds for people who build websites, and where human review still matters.',
+    category: 'AI Tools',
+    coverText: 'GPT-6.3 Astra',
+    date: '2026-12-19',
+    keywords: ['GPT-6.3 Astra', 'GPT-6.3 for web development', 'AI website builder', 'Codex web design'],
+    body: [
+      { t: 'p', text: 'OpenAI released GPT-6.3 Astra on December 11, 2026, as its new flagship model in ChatGPT, Codex and the API. It arrived about a month after GPT-6.2 Astra, which many users found hard to work with. This guide focuses on what matters if you build or own a website. Details below come from OpenAI\'s announcement and news coverage, and AI products change quickly, so check the official pages before you decide.' },
+      { t: 'h2', text: 'What is new' },
+      { t: 'ul', items: ['Better coding and visual design: OpenAI says reviewers preferred its websites over GPT-6.2 Astra\'s in nearly four out of five comparisons across 855 website prompts. That is OpenAI\'s own test, so treat it as a claim, not proof.', 'Native audio and video understanding: it can analyse clips directly instead of relying on a transcript.', 'Persistent mode: in Codex and the Responses API (beta) it can keep working on one request for hours, up to 24 hours, which also means it can use many more tokens.', 'A very large context window of about 1.05 million tokens, with the API model name gpt-6.3-astra.', 'Unchanged API pricing from the previous model, reported at $8 per million input tokens and $40 per million output tokens.'] },
+      { t: 'fig', kind: 'compare', title: 'Where it helps and where you still decide', label1: 'Good use', items: ['Turning a sketch into a first layout', 'Drafting sections, copy and components', 'Reviewing code and spotting bugs'], label2: 'Still your call', items2: ['Brand and design taste', 'Speed and accessibility checks', 'Security and final launch'] },
+      { t: 'h2', text: 'How it can help on a real website project' },
+      { t: 'p', text: 'For Shopify, WordPress, Wix and Next.js projects, a model like this is most useful as a fast assistant: producing a first version of a section, explaining unfamiliar code, writing repetitive markup or suggesting accessibility fixes. A clear brief with real copy and a reference design gives much better results than a one-line prompt.' },
+      { t: 'h2', text: 'Limits to keep in mind' },
+      { t: 'ul', items: ['Generated pages can look polished while hiding layout bugs on certain screen sizes, so test on real phones and wide desktops.', 'Persistent mode and long runs can use a lot of tokens, so set limits before you start.', 'OpenAI rates the model as critical for cybersecurity risk and applies stricter defaults to risky cyber requests, which can occasionally block legitimate work.', 'Nobody should publish AI-written code without review, especially forms, payments and logins.'] },
+      { t: 'h2', text: 'Should a business owner care?' },
+      { t: 'p', text: 'Yes, in one way: well-briefed developers can deliver drafts faster. But a website still needs strategy, brand judgement, content that answers customer questions, tested speed and good SEO. Those are the parts that decide whether a site brings in customers.' },
+      { t: 'tip', text: 'Want a website built with modern tools but checked by a real developer? Tell me about your project and I will suggest the right platform and plan.' }
+    ]
+  },
+  {
+    slug: 'claude-fable-5-2-claude-code-web-developers',
+    title: 'Claude Fable 5.2 and Claude Code for Web Developers',
+    excerpt: 'Anthropic\'s Claude Fable 5.2 is the default model in Claude Code. Here is what it offers for web projects, what it costs and where caution is needed.',
+    category: 'AI Tools',
+    coverText: 'Claude Fable 5.2',
+    date: '2026-12-19',
+    keywords: ['Claude Fable 5.2', 'Claude Code', 'Claude for web development', 'AI coding tools'],
+    body: [
+      { t: 'p', text: 'Claude is Anthropic\'s family of AI models, and Claude Code is its coding tool that works in the terminal, reads and edits project files and runs commands. Claude Fable 5.2 was released on November 9, 2026 and became the default model in Claude Code. Facts below come from public reports, so verify current details on Anthropic\'s site.' },
+      { t: 'h2', text: 'What stands out for web work' },
+      { t: 'ul', items: ['Vision: Anthropic says the Fable 5 family can rebuild a web app\'s front end from screenshots, and one demo turned a screenshot and URL into an editable WordPress block theme.', 'Long projects: Claude Code can plan, edit many files and run tests across a codebase, with a context window of about one million tokens.', 'Effort levels: you can choose low to max effort, which is your main control over speed and cost.', 'Price: listed at $8 per million input tokens and $40 per million output tokens for Fable 5.2, with cheaper models such as Opus 5.5, Sonnet 5.5 and Haiku 5.5 available for lighter tasks.'] },
+      { t: 'fig', kind: 'steps', title: 'A sensible way to use AI on a website', items: ['Write a clear brief', 'Let AI draft', 'Review the code', 'Test on devices', 'Launch'] },
+      { t: 'h2', text: 'Where it fits in a web project' },
+      { t: 'p', text: 'Good uses include scaffolding a Next.js page, converting a design reference into responsive markup, refactoring repeated code, writing tests and explaining unfamiliar theme files. For CMS projects such as Shopify, WordPress or Wix, it helps with custom sections and snippets, while the platform setup and content strategy still need human decisions.' },
+      { t: 'h2', text: 'Cautions' },
+      { t: 'ul', items: ['Cost: viral demos that build whole apps from one prompt can run for hours and cost hundreds of dollars in tokens, so set effort and budget limits.', 'Maintainability: someone still has to understand the code later, change features safely and fix performance problems.', 'Safety rules: some cybersecurity and biology requests are limited by design.', 'Review everything that handles payments, logins or customer data.'] },
+      { t: 'h2', text: 'The practical takeaway' },
+      { t: 'p', text: 'AI tools make developers faster at the repetitive parts. They do not replace understanding your customers, choosing the right platform or testing the finished site. The best results come from a developer who uses these tools with good judgement.' },
+      { t: 'tip', text: 'Need a fast, clean website without the guesswork? Send me your idea and I will outline the platform, pages and timeline.' }
+    ]
+  },
+  {
+    slug: 'deepseek-v4-1-flash-for-web-developers',
+    title: 'DeepSeek V4.1 Flash: A Low-Cost AI Model for Web Developers',
+    excerpt: 'DeepSeek V4.1 Flash is an open, low-priced model released in September 2026. Here is what it offers developers and what to check before relying on it.',
+    category: 'AI Tools',
+    coverText: 'DeepSeek V4.1 Flash',
+    date: '2026-12-19',
+    keywords: ['DeepSeek V4.1 Flash', 'DeepSeek for coding', 'cheap AI model', 'open source AI model'],
+    body: [
+      { t: 'p', text: 'DeepSeek announced V4.1 Flash on September 10, 2026. It is positioned as a smaller, cheaper model that still performs well, and its weights are published openly. Here is a plain summary for developers and site owners, based on DeepSeek\'s own announcement and technical listings.' },
+      { t: 'h2', text: 'Key facts' },
+      { t: 'ul', items: ['Size and design: a 552B-parameter Mixture-of-Experts model with a new encoder-decoder design that activates only a small part of the model for each step (about 8B for input and 16B for output).', 'Multimodal: it understands images as well as text, which helps with screenshots and design references.', 'Long context: up to one million tokens.', 'Smaller cache: DeepSeek says it needs much less cache memory than the previous generation, which lowers costs for agent-style work.', 'API: use the model name deepseek-flash. Reported prices are about $0.30 per million input tokens and $1.20 per million output tokens, with cheaper cached and off-peak rates. Confirm current prices on DeepSeek\'s site.', 'Open weights: published under the MIT license, so teams can run it themselves.'] },
+      { t: 'fig', kind: 'compare', title: 'Why developers look at it', label1: 'Strengths', items: ['Very low token price', 'Open weights', 'Handles images and long files'], label2: 'Check first', items2: ['Quality on your own tasks', 'Data and privacy policy', 'Peak and off-peak limits'] },
+      { t: 'h2', text: 'Where it can fit in web work' },
+      { t: 'p', text: 'A low-cost model suits high-volume jobs: generating product descriptions in bulk, summarising pages, drafting alt text, writing small scripts, or powering an internal helper. Developers can also compare it with larger models on the same task and choose the cheapest one that is good enough.' },
+      { t: 'h2', text: 'What to check before using it' },
+      { t: 'ul', items: ['Test on your real tasks. Published benchmarks come from the vendor and do not guarantee results on your project.', 'Privacy: decide what data may be sent to a hosted API, and avoid customer data unless your policy allows it.', 'Reliability: pricing and availability rules, including peak and off-peak times, can change.', 'Review output the same way you would review any generated code or copy.'] },
+      { t: 'h2', text: 'Bottom line' },
+      { t: 'p', text: 'Cheaper models make AI practical for smaller budgets, but they do not change what makes a website succeed: a clear offer, a fast and well-structured site and content that answers real questions.' },
+      { t: 'tip', text: 'Planning a website and unsure where AI helps and where it does not? Message me and I will give you a straight answer.' }
+    ]
+  },
+  {
+    slug: 'website-redesign-checklist',
+    title: 'Website Redesign Checklist: Refresh Your Site Without Losing Traffic',
+    excerpt: 'A redesign can lift conversions, or quietly wipe out your Google rankings. Use this checklist to redesign safely.',
+    category: 'Web Design',
+    coverText: 'Redesign',
+    date: '2026-12-19',
+    keywords: ['website redesign checklist', 'website redesign', 'redesign without losing SEO', 'website redesign services'],
+    body: [
+      { t: 'p', text: 'Most redesigns fail for one of two reasons: they look better but do not convert any better, or they lose search traffic because old pages vanish. This checklist helps you avoid both.' },
+      { t: 'h2', text: '1. Define why you are redesigning' },
+      { t: 'p', text: 'Write down the goal: more enquiries, more online sales, a clearer brand or an easier site to manage. A goal gives you a way to judge the result.' },
+      { t: 'h2', text: '2. Audit what you have' },
+      { t: 'p', text: 'List your pages, which ones bring traffic, which ones bring enquiries or sales and which ones nobody visits. Keep the winners, improve the average ones and remove only what truly has no value.' },
+      { t: 'fig', kind: 'steps', title: 'Safe redesign flow', items: ['Audit', 'Plan structure', 'Design', 'Build', 'Redirects and launch'] },
+      { t: 'h2', text: '3. Protect your SEO' },
+      { t: 'ul', items: ['Keep a list of every current URL and map each to its new address', 'Set up 301 redirects for any URL that changes', 'Carry over titles, descriptions and headings that already perform', 'Keep useful content rather than deleting it', 'Submit the new sitemap after launch'] },
+      { t: 'h2', text: '4. Improve structure and navigation' },
+      { t: 'p', text: 'Visitors should reach the main pages in one or two clicks. Group services logically, keep the menu short and make the main call to action obvious on every page.' },
+      { t: 'h2', text: '5. Design for mobile first' },
+      { t: 'p', text: 'Most visitors will see the site on a phone. Design the small screen first, then expand it for tablets and desktops.' },
+      { t: 'h2', text: '6. Rebuild for speed' },
+      { t: 'p', text: 'A redesign is the best moment to fix speed: smaller images, fewer scripts, clean code and a lean theme or custom build.' },
+      { t: 'h2', text: '7. Test before launch' },
+      { t: 'p', text: 'Check forms, links, checkout, tracking and every redirect. Test on real devices and at several screen widths.' },
+      { t: 'h2', text: '8. Watch after launch' },
+      { t: 'p', text: 'For the first weeks, watch Google Search Console for errors, check rankings for key pages and fix anything that broke.' },
+      { t: 'tip', text: 'Thinking of redesigning your website? Send me the link and I will tell you what to keep, what to fix and what to rebuild.' }
+    ]
+  },
+  {
+    slug: 'website-design-from-scratch-process',
+    title: 'How a New Website Is Designed From Scratch: A Step-by-Step Process',
+    excerpt: 'Wondering what happens between "I need a website" and a live site? Here is the process, so you know what to expect and what to prepare.',
+    category: 'Web Design',
+    coverText: 'From scratch',
+    date: '2026-12-19',
+    keywords: ['website design from scratch', 'custom website design', 'new website process', 'web design process'],
+    body: [
+      { t: 'p', text: 'A good website starts long before any design appears on screen. Here is the process I follow when a client needs a brand-new website, in plain language.' },
+      { t: 'h2', text: 'Step 1: Goals and audience' },
+      { t: 'p', text: 'We talk about what the site must achieve and who it is for. A site that tries to speak to everyone usually convinces no one.' },
+      { t: 'h2', text: 'Step 2: Sitemap and content plan' },
+      { t: 'p', text: 'Next comes the list of pages and what each one says. Clear page structure helps visitors and also helps search engines understand your business.' },
+      { t: 'fig', kind: 'steps', title: 'New website process', items: ['Goals', 'Sitemap', 'Design', 'Build', 'Test and launch'] },
+      { t: 'h2', text: 'Step 3: Choose the platform' },
+      { t: 'ul', items: ['Shopify for online stores', 'WordPress for content-rich business sites and blogs', 'Wix for quick, simple business sites', 'Next.js for custom, high-performance sites and web tools', 'Another CMS when your project or team needs it'] },
+      { t: 'h2', text: 'Step 4: Design the look' },
+      { t: 'p', text: 'I shape the layout, colours, fonts and key sections, either in Figma or directly in code. You review it and request changes before the build starts.' },
+      { t: 'h2', text: 'Step 5: Build and connect' },
+      { t: 'p', text: 'The design becomes a responsive website with forms, integrations, analytics and a content system you can edit.' },
+      { t: 'h2', text: 'Step 6: Test, launch and hand over' },
+      { t: 'p', text: 'We test on real devices, fix issues, set up SEO basics and launch. You get a walkthrough so you can update the site yourself, and support is available afterwards.' },
+      { t: 'h2', text: 'What to prepare' },
+      { t: 'ul', items: ['Your logo and brand colours, if you have them', 'A list of services or products and what makes you different', 'Photos or a plan to get them', 'Examples of websites you like', 'Your target launch date and budget range'] },
+      { t: 'tip', text: 'Ready to start a new website? Tell me about your business and I will suggest the pages, platform and next steps.' }
+    ]
+  },
+  {
+    slug: 'ecommerce-cro-quick-wins',
+    title: 'E-commerce CRO: 9 Quick Wins to Turn More Visitors Into Buyers',
+    excerpt: 'Before you pay for more traffic, make sure the traffic you already have can buy. These are the conversion fixes I look at first on an online store.',
+    category: 'CRO',
+    coverText: 'More sales',
+    date: '2026-12-19',
+    keywords: ['e-commerce CRO', 'conversion rate optimization', 'increase online store sales', 'Shopify CRO'],
+    body: [
+      { t: 'p', text: 'Conversion rate optimization, or CRO, means improving the share of visitors who buy. It is often cheaper than buying more traffic, because you are fixing the leaks in a store you already have. These are changes I review first. Results vary by store, so measure before and after.' },
+      { t: 'h2', text: '1. Make the product page answer every question' },
+      { t: 'p', text: 'Show clear photos, size or variant details, price, delivery time and returns near the buy button. If shoppers must hunt for basics, many will leave.' },
+      { t: 'h2', text: '2. Use a clear, single call to action' },
+      { t: 'p', text: 'The add-to-cart button should be easy to see and easy to tap on a phone. Avoid competing buttons that pull attention away.' },
+      { t: 'h2', text: '3. Fix mobile first' },
+      { t: 'p', text: 'Most shoppers browse on phones. Check that images load fast, menus are simple, filters work and the cart is easy to reach.' },
+      { t: 'h2', text: '4. Show trust signals' },
+      { t: 'p', text: 'Real reviews, secure payment icons, clear contact details and a visible returns policy reduce hesitation. Only show proof that is real.' },
+      { t: 'fig', kind: 'steps', title: 'CRO loop', items: ['Find the leak', 'Choose one change', 'Test it', 'Measure', 'Keep or revert'] },
+      { t: 'h2', text: '5. Be upfront about shipping costs' },
+      { t: 'p', text: 'Surprise fees at checkout are a leading reason for abandoned carts. Show delivery costs and times early.' },
+      { t: 'h2', text: '6. Shorten checkout' },
+      { t: 'p', text: 'Remove unneeded fields, offer guest checkout and provide the payment methods your customers expect.' },
+      { t: 'h2', text: '7. Speed up the store' },
+      { t: 'p', text: 'Slow pages lose shoppers. Compress images, remove unused apps and keep scripts light.' },
+      { t: 'h2', text: '8. Improve search and navigation' },
+      { t: 'p', text: 'Clear categories and a useful search box help shoppers find products quickly. Check what people search for and make sure results make sense.' },
+      { t: 'h2', text: '9. Follow up on abandoned carts' },
+      { t: 'p', text: 'A simple, polite reminder email can recover some lost sales. Keep it helpful rather than pushy.' },
+      { t: 'h2', text: 'Test one change at a time' },
+      { t: 'p', text: 'Change one thing, give it enough time and compare results. Several changes at once make it impossible to know what worked.' },
+      { t: 'tip', text: 'Want a store review with a prioritised list of improvements? Send me your store link and I will point out the biggest opportunities.' }
     ]
   }
 ]

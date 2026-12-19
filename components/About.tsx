@@ -27,7 +27,8 @@ export default function About() {
         <SplitLines className="display" lines={['I\u2019m Ahsan,', 'a web developer']} />
         <div className="about-grid">
           <figure className="about-visual">
-            <img className="about-photo" src="/me/portrait.jpg" alt="Ahsan Yousaf" loading="lazy" width={880} height={1100} />
+            <span className="about-disc" aria-hidden />
+            <img className="about-photo" src="/me/about-side.webp" alt="Ahsan Yousaf, website developer" loading="lazy" width={700} height={1045} />
           </figure>
 
           <div className="about-copy">

@@ -8,16 +8,69 @@ export default function Reviews() {
   const ref = useRef<HTMLDivElement>(null)
   const [i, setI] = useState(0)
   const n = REVIEWS.length
+  const paused = useRef(false)
   useEffect(() => {
     const el = ref.current
     if (!el) return
-    const on = () => {
+    const step = () => {
       const c = el.children[0] as HTMLElement | undefined
-      if (!c) return
-      setI(Math.round(el.scrollLeft / (c.offsetWidth + 16)))
+      return c ? c.offsetWidth + 16 : 0
+    }
+    const on = () => {
+      const w = step()
+      if (w) setI(Math.round(el.scrollLeft / w))
     }
     el.addEventListener('scroll', on, { passive: true })
-    return () => el.removeEventListener('scroll', on)
+
+    // drag to scroll with the mouse
+    let down = false, sx = 0, sl = 0, moved = false
+    const md = (e: MouseEvent) => { down = true; moved = false; sx = e.pageX; sl = el.scrollLeft; el.classList.add('is-drag'); paused.current = true }
+    const mm = (e: MouseEvent) => {
+      if (!down) return
+      const dx = e.pageX - sx
+      if (Math.abs(dx) > 4) moved = true
+      el.scrollLeft = sl - dx
+    }
+    const mu = () => {
+      if (!down) return
+      down = false
+      el.classList.remove('is-drag')
+      const w = step()
+      if (w) el.scrollTo({ left: Math.round(el.scrollLeft / w) * w, behavior: 'smooth' })
+      setTimeout(() => { paused.current = false }, 1500)
+    }
+    el.addEventListener('mousedown', md)
+    window.addEventListener('mousemove', mm)
+    window.addEventListener('mouseup', mu)
+    const click = (e: Event) => { if (moved) { e.preventDefault(); e.stopPropagation() } }
+    el.addEventListener('click', click, true)
+
+    // auto-advance every 6 seconds, pause on hover or touch
+    const enter = () => { paused.current = true }
+    const leave = () => { if (!down) paused.current = false }
+    el.addEventListener('mouseenter', enter)
+    el.addEventListener('mouseleave', leave)
+    el.addEventListener('touchstart', enter, { passive: true })
+    el.addEventListener('touchend', () => setTimeout(() => { paused.current = false }, 3000), { passive: true })
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const t = window.setInterval(() => {
+      if (paused.current || reduce || document.hidden) return
+      const w = step()
+      if (!w) return
+      const max = el.scrollWidth - el.clientWidth
+      if (el.scrollLeft >= max - 4) el.scrollTo({ left: 0, behavior: 'smooth' })
+      else el.scrollBy({ left: w, behavior: 'smooth' })
+    }, 6000)
+    return () => {
+      clearInterval(t)
+      el.removeEventListener('scroll', on)
+      el.removeEventListener('mousedown', md)
+      window.removeEventListener('mousemove', mm)
+      window.removeEventListener('mouseup', mu)
+      el.removeEventListener('click', click, true)
+      el.removeEventListener('mouseenter', enter)
+      el.removeEventListener('mouseleave', leave)
+    }
   }, [])
   const go = (d: number) => {
     const el = ref.current

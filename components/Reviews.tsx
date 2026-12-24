@@ -41,9 +41,18 @@ export default function Reviews() {
           <div className="rv-track" ref={ref}>
             {REVIEWS.map((r, k) => (
               <figure className="rv-card" key={k}>
-                {r.rating ? <div className="rv-stars" aria-label={`${r.rating} out of 5`}>{'★'.repeat(r.rating)}</div> : null}
+                <svg className="rv-q" width="34" height="26" viewBox="0 0 34 26" aria-hidden><path d="M0 26V14C0 6 4.5 1.2 12.5 0v5.2C8.6 6.2 6.8 8.6 6.6 12H13v14zm20 0V14C20 6 24.5 1.2 32.5 0v5.2c-3.9 1-5.7 3.4-5.9 6.8H33v14z" fill="currentColor" /></svg>
                 <blockquote>{r.text}</blockquote>
-                <figcaption><strong>{r.name}</strong>{r.role ? <span>{r.role}</span> : null}{r.source ? <span>{r.source}</span> : null}</figcaption>
+                <figcaption>
+                  <span className="rv-av" aria-hidden>{r.name.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>
+                  <span className="rv-who">
+                    <strong>{r.name}</strong>
+                    <span>{[r.role, r.company].filter(Boolean).join(', ')}</span>
+                    {r.location ? <span className="rv-loc">{r.location}</span> : null}
+                  </span>
+                  {r.rating ? <span className="rv-stars" aria-label={`${r.rating} out of 5`}>{'★'.repeat(r.rating)}</span> : null}
+                </figcaption>
+                {r.source ? <span className="rv-src">{r.source}</span> : null}
               </figure>
             ))}
           </div>
